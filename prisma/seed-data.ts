@@ -1,8 +1,9 @@
 // Kapé Kanto sample catalogue. All products and details are fictional.
 //
 // Prices are in centavos (PHP 420.00 = 42000).
-// Images are bundled with the app under /public/images/products (added with the visual
-// identity in Batch 1.4).
+// Images are bundled with the app under /public/images/products: openly licensed photos
+// (<slug>.webp, credited on /credits via src/lib/image-credits.ts) and two authored drawings
+// where no clean photo existed (imageFile below).
 //
 // Required demo cases (assessment section 3):
 // - "mt-apo-peaberry-200g" is ACTIVE with ZERO stock  -> shows "Out of Stock"
@@ -21,6 +22,8 @@ export type SeedProduct = {
   stock: number;
   isActive?: boolean;
   isFeatured?: boolean;
+  /** file in /public/images/products; defaults to "<slug>.webp" */
+  imageFile?: string;
 };
 
 export const categories: SeedCategory[] = [
@@ -85,7 +88,7 @@ export const products: SeedProduct[] = [
     name: "Paper Filters (100 pcs)",
     category: "brewing-gear",
     description:
-      "Unbleached cone filters that fit most size-02 pour-over drippers. Rinse once with hot water before brewing.",
+      "White basket filters for flat-bottom drippers and drip machines. Rinse once with hot water before brewing.",
     priceCents: 12000,
     stock: 50,
   },
@@ -94,7 +97,7 @@ export const products: SeedProduct[] = [
     name: "Pour-Over Dripper",
     category: "brewing-gear",
     description:
-      "A ceramic cone dripper with spiral ribs for an even extraction. Brews one to two cups at a time.",
+      "A clear cone dripper with spiral ribs for an even extraction. Brews one to two cups at a time.",
     priceCents: 65000,
     stock: 15,
   },
@@ -113,7 +116,7 @@ export const products: SeedProduct[] = [
     name: "Gooseneck Kettle 1L",
     category: "brewing-gear",
     description:
-      "A slim spout for a slow, steady pour. Works on gas and induction stoves. Built-in thermometer on the lid.",
+      "A slim spout for a slow, steady pour. Brushed stainless steel; works on gas and induction stoves.",
     priceCents: 145000,
     stock: 8,
   },
@@ -136,13 +139,14 @@ export const products: SeedProduct[] = [
       "Five waterproof vinyl stickers: the Kapé Kanto logo, a jeepney, a sari-sari store, a moka pot and a sleepy cat.",
     priceCents: 8550,
     stock: 40,
+    imageFile: "kanto-sticker-pack.svg",
   },
   {
     slug: "kanto-enamel-mug",
     name: "Kanto Enamel Mug",
     category: "mugs-and-merch",
     description:
-      "A 350ml enamel mug with our corner-store logo. Light, chip-resistant and made for camping trips and long mornings.",
+      "A 350ml red enamel mug with a black rim. Light, chip-resistant and made for camping trips and long mornings.",
     priceCents: 35000,
     stock: 20,
     isFeatured: true,
@@ -155,6 +159,7 @@ export const products: SeedProduct[] = [
       "Heavy cotton canvas with an inside pocket. Fits two bags of beans, a dripper and your laptop.",
     priceCents: 29900,
     stock: 14,
+    imageFile: "canvas-tote-bag.svg",
   },
   {
     slug: "tasa-ceramic-cup",

@@ -1,26 +1,239 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Kapé Kanto: the sari-sari store on the corner.
+ * Bottle-green painted plywood walls, a marigold hand-painted signboard with brick-red lettering,
+ * a deep navy window with oak shelves, and crimped sachets in packaging colours. Depth comes from
+ * overlap, painted edges and a faint paint grain; never gradients or glass.
+ */
+@theme {
+  --color-wall: #1f5843; /* bottle-green painted plywood: the store body */
+  --color-wall-deep: #163e30; /* the wall in shade (footer, pressed states) */
+  --color-wall-tint: #cfe0d4; /* secondary text on the green wall */
+  --color-sign: #f0c14b; /* marigold signboard */
+  --color-paint: #b3341f; /* brick-red sign lettering and prices */
+  --color-grille: #162131; /* window interior and iron grille */
+  --color-shelf: #dbb47c; /* oak shelf boards */
+  --color-kraft: #c99a5b; /* cardboard for hand-lettered signs */
+  --color-concrete: #efefe8; /* painted concrete wall inside the store */
+  --color-paper: #fdf9f1; /* paper price tags */
+  --color-ink: #1a2230; /* body text */
+  --color-muted: #4d5a54; /* secondary text on light grounds */
+  --color-low: #9a4a12; /* "only a few left" text on paper */
+  --color-chalk: #f3efe4; /* chalk lettering on the order board */
+  --color-chalk-dim: #cdc6b6; /* smaller chalk writing */
+  --color-board: #1b2a25; /* slate-green chalkboard */
+  /* sachet packaging colours (all carry paper-coloured text at >= 5.5:1) */
+  --color-sachet-terra: #a8472a;
+  --color-sachet-teal: #245f66;
+  --color-sachet-plum: #6a3656;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sign: var(--font-bungee), "Bungee", sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* hanging things swing from their top edge when nudged: price tags and sachets */
+  --animate-tag-swing: tag-swing 0.9s var(--ease-out-expo);
+  --animate-sachet-sway: sachet-sway 1.1s var(--ease-out-expo);
+
+  @keyframes tag-swing {
+    0% {
+      rotate: 0deg;
+    }
+    22% {
+      rotate: -2.4deg;
+    }
+    48% {
+      rotate: 1.5deg;
+    }
+    72% {
+      rotate: -0.6deg;
+    }
+    100% {
+      rotate: 0deg;
+    }
+  }
+
+  @keyframes sachet-sway {
+    0% {
+      rotate: 0deg;
+    }
+    20% {
+      rotate: 5deg;
+    }
+    45% {
+      rotate: -3.5deg;
+    }
+    70% {
+      rotate: 1.5deg;
+    }
+    100% {
+      rotate: 0deg;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+    /* the pinned signboard must not cover in-page targets */
+    scroll-padding-top: 6rem;
+  }
+
+  /* the store's green wall is the ground everywhere; content sits on painted or paper surfaces */
+  body {
+    background: var(--color-wall);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    caret-color: var(--color-paint);
+    scrollbar-color: var(--color-sign) var(--color-wall-deep);
+  }
+
+  ::selection {
+    background: var(--color-sign);
+    color: var(--color-grille);
+  }
+
+  /* Two-tone ring: yellow with a navy halo reads on green, navy, concrete and yellow alike */
+  :focus-visible {
+    outline: 3px solid var(--color-sign);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 8px var(--color-grille);
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 0.08em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Prices and counts line up in columns */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crimped top and bottom edges of a sachet, like a heat-sealed coffee stick pack */
+@utility sachet-crimp {
+  --crimp: 6px;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% /
+      calc(2 * var(--crimp)) 100%,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% /
+      calc(2 * var(--crimp)) 100%;
+  mask-composite: intersect;
+}
+
+/* The roll-up store shutter lifts once when the page opens. */
+@keyframes shutter-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-101%);
+  }
+}
+
+@utility shutter {
+  background: repeating-linear-gradient(
+    to bottom,
+    #a9b4bb 0 10px,
+    #8794a0 10px 12px,
+    #c3ccd2 12px 14px
+  );
+  animation: shutter-up 1.1s var(--ease-out-expo) 0.25s both;
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+/* The iron grille across the top of the store window */
+@utility grille-bars {
+  background: repeating-linear-gradient(to right, transparent 0 22px, var(--color-wall) 22px 27px);
+}
+
+/*
+ * Paint grain: the faint tooth of brushed paint on plywood and signboard. Applied only to
+ * painted surfaces (never photos, never paper text grounds); it sits on top of the bg colour.
+ */
+@utility painted {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/*
+ * The signboard condenses as the page scrolls (scroll-driven, no JavaScript). Browsers without
+ * scroll timelines keep the full-size sign, which is still pinned and fully usable.
+ */
+@keyframes sign-condense {
+  to {
+    padding-block: 0.7rem;
+  }
+}
+@keyframes sign-word-condense {
+  to {
+    font-size: 1.45rem;
+  }
+}
+@keyframes sign-tagline-hide {
+  to {
+    opacity: 0;
+    margin-top: 0;
+    max-height: 0;
+  }
+}
+
+@utility sign-condense {
+  @supports (animation-timeline: scroll()) {
+    animation: sign-condense linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 160px;
+  }
+}
+@utility sign-word-condense {
+  @supports (animation-timeline: scroll()) {
+    animation: sign-word-condense linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 160px;
+  }
+}
+@utility sign-tagline-hide {
+  max-height: 1.25rem;
+  @supports (animation-timeline: scroll()) {
+    animation: sign-tagline-hide linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100px;
+  }
+}
+
+/*
+ * Reduced motion: when the device asks for less motion, nothing slides, zooms, swings or condenses.
+ * State still changes (colours, the View chip appearing), just instantly; the signboard stays full size.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  .sign-condense,
+  .sign-word-condense,
+  .sign-tagline-hide {
+    animation: none !important;
+  }
 }
