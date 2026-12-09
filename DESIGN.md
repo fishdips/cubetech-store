@@ -304,7 +304,8 @@ The core commerce pattern; reuse it on the listing page and anywhere a product a
 - **Price tag:** paper, hanging below the board with 0.5rem side inset, rounded bottom corners. Price first (brick red, tabular), then the name (bold, two-line clamp, underlined on hover), then the stock line pinned to the tag's bottom with a coloured dot: wall-green "N in stock", low-amber "Only N left" (5 or fewer), brick-red "Out of stock".
 - **Sold out:** the photo drops to 45% opacity and greyscale; the price turns muted. The product stays visible and linkable.
 - **Hover set (one per card):** photo zooms to 1.06 over 700ms; a navy "View" chip with arrow slides up in the photo's bottom-right corner over 300ms; the price tag swings from its top edge once (0.9s). The View chip also appears on keyboard focus.
-- **Accessible name:** the whole card is one link labelled "Name, PHP price, stock status"; the image alt is empty because the label carries it.
+- **Accessible name:** the photo and price tag are one link labelled "Name, PHP price, stock status"; the image alt is empty because the label carries it.
+- **Order slip:** a second paper piece 0.375rem under the tag, outside the link (a button can't sit inside a link): a compact − / number / + picker (36px controls) and a navy "Add" button with the basket icon. Side by side from 1024px, stacked below. The picker never goes below 1 or above the stock (at most 10 per order). Sold-out goods show a disabled "Out of stock" bar of the same height. Buttons are named per product ("Add Hand Burr Grinder to cart"). The compact store-window cards have no slip, to keep the headline and its button on screen.
 
 ### Category sachets (navigation)
 

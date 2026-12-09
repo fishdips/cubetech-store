@@ -3,25 +3,16 @@
 import { useId, useState } from "react";
 
 import { BasketIcon } from "@/components/icons";
+import { QuantityStepper } from "@/components/shop/quantity-stepper";
 import { clampQuantity, maxOrderable } from "@/lib/domain/quantity";
 
-const STEP_BUTTON =
-  "border-grille text-grille hover:bg-grille/10 flex size-11 items-center justify-center rounded-md border-2 text-xl font-extrabold transition-[background-color,translate] duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent";
-
-/**
- * Quantity picker and add-to-cart button. The quantity always stays between 1 and the most
- * one order may hold (stock, capped at the per-order limit); typed values are corrected when
- * the field loses focus. The server checks the same limits again when the order is placed.
- */
+/** The product page's quantity picker and add-to-cart button. */
 export function AddToCart({ productName, stock }: { productName: string; stock: number }) {
   const max = maxOrderable(stock);
   // the per-order cap is lower than the stock, so say so (otherwise the stock label covers it)
   const limited = stock > max;
   const [quantity, setQuantity] = useState(clampQuantity(1, stock));
-  // what is in the field while typing; may be briefly empty or out of range
-  const [draft, setDraft] = useState(String(quantity));
   const [message, setMessage] = useState("");
-  const inputId = useId();
   const hintId = useId();
 
   if (max === 0) {
@@ -36,55 +27,19 @@ export function AddToCart({ productName, stock }: { productName: string; stock: 
     );
   }
 
-  function commit(value: number) {
-    const next = clampQuantity(value, stock);
-    setQuantity(next);
-    setDraft(String(next));
-    setMessage("");
-  }
-
   return (
     <div>
-      <label htmlFor={inputId} className="text-grille block text-sm font-bold">
-        Quantity
-      </label>
-      <div className="mt-1.5 flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            className={STEP_BUTTON}
-            onClick={() => commit(quantity - 1)}
-            disabled={quantity <= 1}
-            aria-label="Decrease quantity"
-          >
-            −
-          </button>
-          <input
-            id={inputId}
-            type="number"
-            inputMode="numeric"
-            min={1}
-            max={max}
-            step={1}
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-            onBlur={() => commit(Number(draft))}
-            onKeyDown={(event) => {
-              if (event.key === "Enter") commit(Number(draft));
-            }}
-            aria-describedby={limited ? hintId : undefined}
-            className="bg-paper border-grille/35 hover:border-grille/60 tabular h-11 w-16 [appearance:textfield] rounded-md border-2 text-center text-lg font-extrabold [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-          />
-          <button
-            type="button"
-            className={STEP_BUTTON}
-            onClick={() => commit(quantity + 1)}
-            disabled={quantity >= max}
-            aria-label="Increase quantity"
-          >
-            +
-          </button>
-        </div>
+      <div className="flex flex-wrap items-end gap-3">
+        <QuantityStepper
+          stock={stock}
+          value={quantity}
+          onChange={(next) => {
+            setQuantity(next);
+            setMessage("");
+          }}
+          label="Quantity"
+          describedBy={limited ? hintId : undefined}
+        />
         <button
           type="button"
           onClick={() =>
