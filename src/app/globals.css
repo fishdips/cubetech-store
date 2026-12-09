@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Kapé Kanto: the sari-sari store on the corner.
+ * Painted-plywood green walls, a yellow hand-painted signboard, a navy window with wooden
+ * shelves, and crimped sachets in packaging colours. Depth comes from overlap and painted
+ * edges, never gradients or glass.
+ */
+@theme {
+  --color-wall: #1d7048; /* painted plywood green: the store body */
+  --color-wall-deep: #145536; /* the wall in shade (footer, pressed states) */
+  --color-wall-tint: #cfe6d6; /* secondary text on the green wall */
+  --color-sign: #f7cf2f; /* signboard yellow */
+  --color-paint: #c42a1f; /* sign-painter red (large lettering, prices) */
+  --color-grille: #16233a; /* window interior and iron grille */
+  --color-shelf: #e4c690; /* pale wooden shelf boards */
+  --color-concrete: #eaefea; /* painted concrete wall inside the store */
+  --color-paper: #fffdf6; /* paper price tags */
+  --color-ink: #15202b; /* body text */
+  --color-muted: #4a5a52; /* secondary text on light grounds */
+  --color-sachet-magenta: #c2185b;
+  --color-sachet-orange: #e8711c;
+  --color-sachet-sky: #17699f;
+
+  --font-sign: var(--font-bungee), "Bungee", sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: var(--color-concrete);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    caret-color: var(--color-paint);
+    scrollbar-color: var(--color-wall) var(--color-concrete);
+  }
+
+  ::selection {
+    background: var(--color-sign);
+    color: var(--color-grille);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-sachet-sky);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 0.08em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Prices and counts line up in columns */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crimped top and bottom edges of a sachet, like a heat-sealed coffee stick pack */
+@utility sachet-crimp {
+  --crimp: 6px;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% /
+      calc(2 * var(--crimp)) 100%,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% /
+      calc(2 * var(--crimp)) 100%;
+  mask-composite: intersect;
 }
