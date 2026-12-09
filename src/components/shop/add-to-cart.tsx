@@ -1,18 +1,30 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
 
 import { BasketIcon } from "@/components/icons";
+import { addMessage, isRefusal } from "@/components/shop/add-feedback";
 import { QuantityStepper } from "@/components/shop/quantity-stepper";
+import { cartActions } from "@/lib/cart-store";
+import type { AddOutcome } from "@/lib/domain/cart";
 import { clampQuantity, maxOrderable } from "@/lib/domain/quantity";
 
 /** The product page's quantity picker and add-to-cart button. */
-export function AddToCart({ productName, stock }: { productName: string; stock: number }) {
+export function AddToCart({
+  productId,
+  unitPriceCents,
+  stock,
+}: {
+  productId: number;
+  unitPriceCents: number;
+  stock: number;
+}) {
   const max = maxOrderable(stock);
   // the per-order cap is lower than the stock, so say so (otherwise the stock label covers it)
   const limited = stock > max;
   const [quantity, setQuantity] = useState(clampQuantity(1, stock));
-  const [message, setMessage] = useState("");
+  const [result, setResult] = useState<{ outcome: AddOutcome; text: string } | null>(null);
   const hintId = useId();
 
   if (max === 0) {
@@ -27,6 +39,12 @@ export function AddToCart({ productName, stock }: { productName: string; stock: 
     );
   }
 
+  function add() {
+    const { outcome, added } = cartActions.add({ productId, quantity, unitPriceCents, stock });
+    setResult({ outcome, text: addMessage({ outcome, added, max }) });
+    if (!isRefusal(outcome)) setQuantity(1);
+  }
+
   return (
     <div>
       <div className="flex flex-wrap items-end gap-3">
@@ -35,18 +53,14 @@ export function AddToCart({ productName, stock }: { productName: string; stock: 
           value={quantity}
           onChange={(next) => {
             setQuantity(next);
-            setMessage("");
+            setResult(null);
           }}
           label="Quantity"
           describedBy={limited ? hintId : undefined}
         />
         <button
           type="button"
-          onClick={() =>
-            setMessage(
-              `The cart opens in the next update. You picked ${quantity} × ${productName}.`,
-            )
-          }
+          onClick={add}
           className="bg-grille text-sign hover:bg-wall-deep inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-md px-5 font-extrabold transition-[background-color,translate] duration-150 active:translate-y-px sm:flex-none"
         >
           <BasketIcon className="size-5" />
@@ -58,8 +72,20 @@ export function AddToCart({ productName, stock }: { productName: string; stock: 
           Limit {max} per order.
         </p>
       )}
-      <p role="status" className="text-wall mt-2 min-h-5 text-sm font-bold">
-        {message}
+      <p
+        role="status"
+        className={`mt-2 min-h-5 text-sm font-bold ${
+          result && isRefusal(result.outcome) ? "text-paint" : "text-wall"
+        }`}
+      >
+        {result && (
+          <>
+            {result.text}{" "}
+            <Link href="/cart" className="text-grille underline underline-offset-2">
+              View cart
+            </Link>
+          </>
+        )}
       </p>
     </div>
   );

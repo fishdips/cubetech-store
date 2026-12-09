@@ -95,7 +95,12 @@ export function ProductCard({
       {quickAdd && (
         // the order slip: a separate piece of paper under the tag, outside the link
         <div className="bg-paper mx-2 mt-1.5 rounded-md px-2.5 py-2.5 lg:px-3">
-          <QuickAdd productName={product.name} stock={product.stock} />
+          <QuickAdd
+            productId={product.id}
+            productName={product.name}
+            unitPriceCents={product.priceCents}
+            stock={product.stock}
+          />
         </div>
       )}
     </div>
