@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kapé Kanto
 
-## Getting Started
+A responsive e-commerce demo for **Kapé Kanto**, a fictional neighbourhood coffee shop, with a
+customer website and an admin dashboard that share one database. Built for the CubeTech
+Innovations web development intern assessment.
 
-First, run the development server:
+> **Demo project.** All store details, products and customers are fictional.
+
+## Status
+
+Work in progress. See [docs/PLAN.md](docs/PLAN.md) for the sprint plan and progress.
+
+## Technologies
+
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Prisma · Supabase (Postgres + Auth) ·
+Zod · Vitest · Vercel
+
+## Storage approach
+
+Backend database: Supabase Postgres, accessed only from the Next.js server through Prisma. The
+cart is kept in the browser's localStorage for display, and the server re-checks every price and
+stock level when an order is placed. _Details and limitations: added in Batch 1.2._
+
+## Getting started
+
+Requirements: Node.js 20.9 or newer, a Supabase project.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env   # then fill in your own values
+npm run dev            # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+_Database migration and seed commands: added in Batch 1.2._
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command          | What it does                                      |
+| ---------------- | ------------------------------------------------- |
+| `npm run dev`    | Start the development server                      |
+| `npm run build`  | Production build                                  |
+| `npm run check`  | Lint + typecheck + format check (run before a PR) |
+| `npm run format` | Format all files with Prettier                    |
 
-## Learn More
+## Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+See [.env.example](.env.example). Only placeholders are committed; real values live in `.env`
+locally and in Vercel's project settings.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Routes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Customer | Admin    |
+| -------- | -------- |
+| `/`      | `/admin` |
 
-## Deploy on Vercel
+_Full route list: filled in as pages are built._
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Demo credentials
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The admin login is a demo account. Credentials are **not** published in this public repository;
+they are provided to the reviewer in the submission email.
+
+## System flow and data model
+
+See [docs/architecture.drawio](docs/architecture.drawio) (open it at app.diagrams.net). _Written
+summary: added in Batch 4.4._
+
+## Security notes
+
+_Added in Batch 4.4._
+
+## Test log
+
+_Added in Batch 4.3._
+
+## Known issues and unfinished work
+
+_Added in Batch 4.4._
+
+## AI and tools disclosure
+
+_Added in Batch 4.4._
