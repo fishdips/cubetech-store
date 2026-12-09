@@ -10,6 +10,8 @@ export type ImageCredit = {
   sourceUrl: string;
   licence: string;
   licenceUrl?: string;
+  /** how our crop differs from the source, when it matters */
+  note?: string;
 };
 
 export const IMAGE_CREDITS: readonly ImageCredit[] = [
@@ -112,6 +114,7 @@ export const IMAGE_CREDITS: readonly ImageCredit[] = [
     sourceUrl: "https://wordpress.org/photos/photo/631678ba29/",
     licence: "CC0 1.0 (public domain dedication)",
     licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    note: "Cropped to one of the mugs.",
   },
   {
     file: "tasa-ceramic-cup.webp",

@@ -50,6 +50,7 @@ export default function CreditsPage() {
                 ) : (
                   credit.licence
                 )}
+                {credit.note && <> {credit.note}</>}
               </p>
             </li>
           ))}
