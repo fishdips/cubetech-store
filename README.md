@@ -79,4 +79,6 @@ _Added in Batch 4.4._
 
 ## AI and tools disclosure
 
-_Added in Batch 4.4._
+This project was built with AI assistance from Claude (Anthropic), used for planning, code
+and documentation. All code was reviewed, tested and is understood by the author. _Full list of
+tools, templates and tutorials: added in Batch 4.4._
