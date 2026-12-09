@@ -1,6 +1,7 @@
 "use client";
 
-import { startTransition, useActionState, useId, useRef, useState } from "react";
+import Link from "next/link";
+import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
 
 import { type CheckoutState, submitCheckout } from "@/app/(shop)/checkout/actions";
 import type { CartItem } from "@/lib/domain/cart";
@@ -39,7 +40,16 @@ type Errors = Partial<Record<string, string>>;
  * it); submitting checks them all, lists the problems and moves focus to the first one. The
  * server then checks everything again and may return its own messages.
  */
-export function CheckoutForm({ items, disabled }: { items: CartItem[]; disabled: boolean }) {
+export function CheckoutForm({
+  items,
+  disabled,
+  onPlaced,
+}: {
+  items: CartItem[];
+  disabled: boolean;
+  /** called once when the order is saved; the page then shows the confirmation */
+  onPlaced: (order: { orderNumber: string; publicToken: string }) => void;
+}) {
   const [state, formAction, pending] = useActionState<CheckoutState, FormData>(submitCheckout, {
     status: "idle",
   });
@@ -49,6 +59,12 @@ export function CheckoutForm({ items, disabled }: { items: CartItem[]; disabled:
   const formRef = useRef<HTMLFormElement>(null);
   const uid = useId();
   const idFor = (field: string) => `${uid}-${field}`;
+
+  useEffect(() => {
+    if (state.status === "placed") {
+      onPlaced({ orderNumber: state.orderNumber, publicToken: state.publicToken });
+    }
+  }, [state, onPlaced]);
 
   // A new answer from the server replaces the messages (adjusting state while rendering).
   const [seenState, setSeenState] = useState(state);
@@ -289,17 +305,43 @@ export function CheckoutForm({ items, disabled }: { items: CartItem[]; disabled:
       </div>
       <input type="hidden" name="items" value={JSON.stringify(items)} />
 
-      {state.status === "not-open" && (
+      {state.status === "changed" && (
         <div
-          role="status"
-          className="border-wall bg-wall/5 mt-6 rounded-sm border-l-4 px-4 py-3 text-sm"
+          role="alert"
+          className="border-paint bg-paint/5 mt-6 rounded-sm border-l-4 px-4 py-3 text-sm"
         >
-          <p className="font-bold">Your details look good.</p>
-          <p className="text-muted mt-0.5">
-            Placing orders opens in the next update, so nothing was sent or charged. Your cart is
-            still saved.
+          <p className="font-bold">
+            Something in your cart changed, so we didn&apos;t place the order:
           </p>
+          <ul className="mt-1 list-disc pl-5">
+            {state.problems.map((problem) => (
+              <li key={problem}>{problem}</li>
+            ))}
+          </ul>
+          <Link
+            href="/cart"
+            className="text-paint mt-2 inline-block font-bold underline underline-offset-2"
+          >
+            Review your cart
+          </Link>
         </div>
+      )}
+      {state.status === "limited" && (
+        <p
+          role="alert"
+          className="border-paint bg-paint/5 mt-6 rounded-sm border-l-4 px-4 py-3 text-sm font-bold"
+        >
+          You&apos;ve placed several orders in a short time. Please try again in {state.wait}.
+        </p>
+      )}
+      {state.status === "failed" && (
+        <p
+          role="alert"
+          className="border-paint bg-paint/5 mt-6 rounded-sm border-l-4 px-4 py-3 text-sm font-bold"
+        >
+          We couldn&apos;t place your order just now. Nothing was charged. Please try again in a
+          moment.
+        </p>
       )}
 
       <button
@@ -307,7 +349,7 @@ export function CheckoutForm({ items, disabled }: { items: CartItem[]; disabled:
         disabled={disabled || pending}
         className="bg-grille text-sign hover:bg-wall-deep mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-md px-5 font-extrabold transition-[background-color,translate] duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
       >
-        {pending ? "Sending…" : "Place order"}
+        {pending ? "Placing your order…" : "Place order"}
       </button>
     </form>
   );

@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useCallback, useState } from "react";
 
 import { ArrowRightIcon } from "@/components/icons";
 import { CheckoutForm } from "@/components/shop/checkout-form";
 import { CartNotices, useLiveCart } from "@/components/shop/use-live-cart";
+import { cartActions } from "@/lib/cart-store";
 import { itemCount } from "@/lib/domain/cart";
 import { cartTotal, formatPrice, lineTotal } from "@/lib/domain/money";
 
@@ -14,6 +16,15 @@ import { cartTotal, formatPrice, lineTotal } from "@/lib/domain/money";
  */
 export function CheckoutView() {
   const { items, products, notices, ready, failed } = useLiveCart();
+  const [placed, setPlaced] = useState<{ orderNumber: string } | null>(null);
+
+  const onPlaced = useCallback((order: { orderNumber: string }) => {
+    setPlaced(order);
+    // Only a placed order empties the cart; any other outcome leaves it as it was.
+    cartActions.clear();
+  }, []);
+
+  if (placed) return <OrderPlaced orderNumber={placed.orderNumber} />;
 
   if (items === null) {
     return (
@@ -53,7 +64,7 @@ export function CheckoutView() {
     <>
       <CartNotices notices={notices} />
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-        <CheckoutForm items={items} disabled={!ready || failed} />
+        <CheckoutForm items={items} disabled={!ready || failed} onPlaced={onPlaced} />
 
         <section
           aria-labelledby="checkout-summary-heading"
@@ -118,5 +129,33 @@ export function CheckoutView() {
         </section>
       </div>
     </>
+  );
+}
+
+/** Shown once the order is saved. Batch 3.2 replaces this with a confirmation page. */
+function OrderPlaced({ orderNumber }: { orderNumber: string }) {
+  return (
+    <div
+      role="status"
+      className="bg-paper text-ink relative mx-auto mt-6 w-full max-w-xl rounded-sm px-6 py-10 text-center md:px-10"
+    >
+      <span
+        aria-hidden="true"
+        className="bg-sign/80 absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 -rotate-2"
+      />
+      <p className="text-wall text-sm font-extrabold tracking-wide uppercase">Order placed</p>
+      <h2 className="font-sign text-grille mt-2 text-2xl">Salamat, suki!</h2>
+      <p className="mx-auto mt-3 max-w-[42ch] leading-relaxed">
+        Your order number is{" "}
+        <strong className="tabular text-paint font-extrabold">{orderNumber}</strong>. Keep it for
+        any questions about your order.
+      </p>
+      <Link
+        href="/products"
+        className="bg-grille text-sign hover:bg-wall-deep mt-7 inline-flex min-h-12 items-center rounded-md px-5 font-extrabold transition-[background-color,translate] duration-150 active:translate-y-px"
+      >
+        Keep shopping
+      </Link>
+    </div>
   );
 }
