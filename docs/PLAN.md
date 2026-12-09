@@ -35,7 +35,7 @@ deploys to production on Vercel; every pull request gets a preview URL.
 | Batch | Deliverable                                                                         | Status |
 | ----- | ----------------------------------------------------------------------------------- | ------ |
 | 2.1   | Product listing: search + category + price sort together, empty state, stock labels | ✅     |
-| 2.2   | Product details, quantity selector, related products, inactive product handling     |        |
+| 2.2   | Product details, quantity selector, related products, inactive product handling     | ✅     |
 | 2.3   | Cart: localStorage, merge duplicates, quantity limits, totals, empty-cart guard     |        |
 | 2.4   | Checkout page: order summary + form with field-level validation                     |        |
 
