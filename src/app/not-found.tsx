@@ -32,7 +32,7 @@ export default function NotFound() {
             className="bg-grille text-sign hover:bg-wall-deep group mt-7 inline-flex min-h-12 items-center gap-2 rounded-md px-5 font-extrabold transition-[background-color,translate] duration-150 active:translate-y-px"
           >
             Back to the store front
-            <ArrowRightIcon className="size-5 transition-transform duration-300 ease-(--ease-out-expo) group-hover:translate-x-1" />
+            <ArrowRightIcon className="size-5 transition-transform duration-300 ease-(--ease-out-expo) motion-safe:group-hover:translate-x-1" />
           </Link>
         </div>
       </main>

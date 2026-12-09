@@ -41,7 +41,7 @@ export function StoreWindow({ featured }: { featured: ProductCardData[] }) {
               className="bg-grille text-sign hover:bg-wall-deep group mt-4 inline-flex min-h-12 shrink-0 items-center gap-2 rounded-md px-5 font-extrabold transition-[background-color,translate] duration-150 active:translate-y-px md:mt-0"
             >
               Browse the shelves
-              <ArrowRightIcon className="size-5 transition-transform duration-300 ease-(--ease-out-expo) group-hover:translate-x-1" />
+              <ArrowRightIcon className="size-5 transition-transform duration-300 ease-(--ease-out-expo) motion-safe:group-hover:translate-x-1" />
             </Link>
           </div>
 
@@ -51,7 +51,7 @@ export function StoreWindow({ featured }: { featured: ProductCardData[] }) {
               {/* a true fact about the store, not an invented promo */}
               <Link
                 href="/products"
-                className="bg-kraft painted text-grille group relative inline-flex rotate-2 flex-col rounded-sm px-3.5 py-2 transition-transform duration-300 ease-(--ease-out-expo) hover:rotate-0 md:px-5 md:py-3"
+                className="bg-kraft painted text-grille group relative inline-flex rotate-2 flex-col rounded-sm px-3.5 py-2 transition-transform duration-300 ease-(--ease-out-expo) motion-safe:hover:rotate-0 md:px-5 md:py-3"
               >
                 <span
                   aria-hidden="true"
@@ -62,7 +62,7 @@ export function StoreWindow({ featured }: { featured: ProductCardData[] }) {
                 </span>
                 <span className="mt-1.5 flex items-center gap-1 text-xs leading-snug font-bold md:text-sm">
                   Cash on delivery, no account needed
-                  <ArrowRightIcon className="size-4 shrink-0 transition-transform duration-300 ease-(--ease-out-expo) group-hover:translate-x-1" />
+                  <ArrowRightIcon className="size-4 shrink-0 transition-transform duration-300 ease-(--ease-out-expo) motion-safe:group-hover:translate-x-1" />
                 </span>
               </Link>
             </div>

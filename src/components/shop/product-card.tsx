@@ -49,7 +49,7 @@ export function ProductCard({
               preload={priority}
               loading={priority ? "eager" : "lazy"}
               unoptimized={isDrawing}
-              className={`transition-[scale] duration-700 ease-(--ease-out-expo) group-hover:scale-[1.06] ${
+              className={`transition-[scale] duration-700 ease-(--ease-out-expo) motion-safe:group-hover:scale-[1.06] ${
                 isDrawing ? "object-contain p-2" : "object-cover"
               } ${soldOut ? "opacity-45 grayscale" : ""}`}
             />

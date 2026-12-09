@@ -38,7 +38,7 @@ export function Shelves({ shelves }: { shelves: Shelf[] }) {
                   >
                     See all {shelf._count.products}
                     <span className="sr-only"> in {shelf.name}</span>
-                    <ArrowRightIcon className="size-4 transition-transform duration-300 ease-(--ease-out-expo) group-hover:translate-x-1" />
+                    <ArrowRightIcon className="size-4 transition-transform duration-300 ease-(--ease-out-expo) motion-safe:group-hover:translate-x-1" />
                   </Link>
                 </div>
                 <ul className="bg-grille grid grid-cols-2 gap-y-5 rounded-tr-md rounded-b-md px-2 pt-2 pb-5 md:grid-cols-4 md:px-5 md:pt-3">

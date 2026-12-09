@@ -218,3 +218,22 @@
     animation-range: 0 100px;
   }
 }
+
+/*
+ * Reduced motion: when the device asks for less motion, nothing slides, zooms, swings or condenses.
+ * State still changes (colours, the View chip appearing), just instantly; the signboard stays full size.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  .sign-condense,
+  .sign-word-condense,
+  .sign-tagline-hide {
+    animation: none !important;
+  }
+}
