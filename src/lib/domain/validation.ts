@@ -70,8 +70,9 @@ const requiredText = (label: string, max: number) =>
 /** Accepts a whole number given as a number or as digits in a form field ("12"). */
 const wholeNumber = (message: string) =>
   z
-    .union([z.number(), z.string().trim().regex(/^\d+$/, { error: message })])
-    .pipe(z.coerce.number().int({ error: message }));
+    .union([z.number(), z.string().trim().regex(/^\d+$/, { error: message })], { error: message })
+    .transform(Number)
+    .pipe(z.number().int({ error: message }));
 
 // ---------------------------------------------------------------------------------------------
 // Checkout

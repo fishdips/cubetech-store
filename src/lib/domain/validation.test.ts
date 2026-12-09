@@ -180,8 +180,8 @@ describe("admin product form", () => {
   });
 
   test("unticked checkbox means inactive", () => {
-    const { isActive: _, ...withoutCheckbox } = validProduct;
-    expect(productInputSchema.parse(withoutCheckbox).isActive).toBe(false);
+    const unticked = { ...validProduct, isActive: undefined };
+    expect(productInputSchema.parse(unticked).isActive).toBe(false);
   });
 });
 
