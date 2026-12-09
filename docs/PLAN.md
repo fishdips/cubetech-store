@@ -27,14 +27,14 @@ deploys to production on Vercel; every pull request gets a preview URL.
 | 1.1   | Project setup, tooling, route structure, security baseline, docs                                    | ✅     |
 | 1.2   | Prisma schema + migration on Supabase, seed (3 categories, 12+ products incl. inactive and 0 stock) | ✅     |
 | 1.3   | Domain core: money in centavos, order status machine, Zod schemas with input limits, Vitest tests   | ✅     |
-| 1.4   | Visual identity, layout (header, nav, footer), home page                                            |        |
-| 1.5   | First deploy to Vercel with Supabase env vars                                                       |        |
+| 1.4   | Visual identity, layout (header, nav, footer), home page                                            | ✅     |
+| 1.5   | First deploy to Vercel with Supabase env vars                                                       | ✅     |
 
 ## Sprint 2 · Day 2 · Storefront + cart + checkout UI
 
 | Batch | Deliverable                                                                         | Status |
 | ----- | ----------------------------------------------------------------------------------- | ------ |
-| 2.1   | Product listing: search + category + price sort together, empty state, stock labels |        |
+| 2.1   | Product listing: search + category + price sort together, empty state, stock labels | ✅     |
 | 2.2   | Product details, quantity selector, related products, inactive product handling     |        |
 | 2.3   | Cart: localStorage, merge duplicates, quantity limits, totals, empty-cart guard     |        |
 | 2.4   | Checkout page: order summary + form with field-level validation                     |        |
