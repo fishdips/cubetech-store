@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { AddToCart } from "@/components/shop/add-to-cart";
 import { EmptyShelfSlots, ProductCard } from "@/components/shop/product-card";
 import { getProductBySlug, getRelatedProducts } from "@/lib/catalog";
 import { formatPrice } from "@/lib/domain/money";
@@ -120,7 +121,11 @@ async function ProductDetail({ params }: { params: Props["params"] }) {
             {stockLabel(product.stock)}
           </p>
 
-          <div className="border-grille/15 mt-6 space-y-3 border-t pt-5 leading-relaxed">
+          <div className="mt-6">
+            <AddToCart productName={product.name} stock={product.stock} />
+          </div>
+
+          <div className="border-grille/15 mt-4 space-y-3 border-t pt-5 leading-relaxed">
             {product.description.split(/\n\s*\n/).map((paragraph, i) => (
               <p key={i} className="max-w-[60ch]">
                 {paragraph}
