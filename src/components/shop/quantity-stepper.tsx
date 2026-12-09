@@ -6,7 +6,10 @@ import { clampQuantity, maxOrderable } from "@/lib/domain/quantity";
 
 const SIZES = {
   md: { button: "size-11 text-xl", input: "h-11 w-16 text-lg" },
+  /** fills the width on narrow order slips, fixed from 1024px */
   sm: { button: "size-9 text-lg", input: "h-9 min-w-0 flex-1 text-base lg:w-11 lg:flex-none" },
+  /** compact with a fixed-width field, for rows (the cart) */
+  row: { button: "size-9 text-lg", input: "h-9 w-12 text-base" },
 } as const;
 
 /**

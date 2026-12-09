@@ -205,7 +205,11 @@ async function ProductDetail({ params }: { params: Props["params"] }) {
           </p>
 
           <div className="mt-6">
-            <AddToCart productName={product.name} stock={product.stock} />
+            <AddToCart
+              productId={product.id}
+              unitPriceCents={product.priceCents}
+              stock={product.stock}
+            />
           </div>
 
           <div className="border-grille/15 mt-4 space-y-3 border-t pt-5 leading-relaxed">
