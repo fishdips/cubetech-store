@@ -6,6 +6,8 @@ Innovations web development intern assessment.
 
 > **Demo project.** All store details, products and customers are fictional.
 
+**Live site:** https://cubetech-store.vercel.app (customer store) · admin at `/admin`
+
 ## Status
 
 Work in progress. See [docs/PLAN.md](docs/PLAN.md) for the sprint plan and progress.
