@@ -118,3 +118,19 @@ model OrderItem {
   @@index([productId])
   @@map("order_items")
 }
+
+/// One rate-limited action (e.g. placing an order) by one visitor. Visitors are identified by a
+/// salted SHA-256 hash of their IP address; the raw IP is never stored. Rows older than a day
+/// are deleted as new ones arrive.
+model RateLimitHit {
+  id        BigInt   @id @default(autoincrement())
+  /// which action is limited, e.g. "checkout"
+  bucket    String   @db.VarChar(32)
+  /// hex SHA-256 of salt + IP
+  keyHash   String   @map("key_hash") @db.Char(64)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([bucket, keyHash, createdAt])
+  @@index([createdAt])
+  @@map("rate_limit_hits")
+}
