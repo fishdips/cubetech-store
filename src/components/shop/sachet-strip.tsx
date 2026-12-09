@@ -1,5 +1,4 @@
-import Link from "next/link";
-
+import { SachetLink } from "@/components/shop/sachet-link";
 import { getCategories } from "@/lib/catalog";
 
 // Packaging colours cycle across categories; text colour is chosen per sachet for contrast.
@@ -10,13 +9,13 @@ const SACHET_COLOURS = [
 ] as const;
 
 function Sachet({
-  href,
+  category,
   label,
   detail,
   colour,
   tilt,
 }: {
-  href: string;
+  category: string | null;
   label: string;
   detail: string;
   colour: string;
@@ -29,19 +28,20 @@ function Sachet({
         aria-hidden="true"
         className="bg-shelf border-grille absolute top-0 left-1/2 h-5 w-3 -translate-x-1/2 rounded-[3px] border-2"
       />
-      <Link
-        href={href}
-        className="motion-safe:hover:animate-sachet-sway motion-safe:focus-visible:animate-sachet-sway block origin-top transition-[translate] duration-150 active:translate-y-0.5"
+      <SachetLink
+        category={category}
+        className="group motion-safe:hover:animate-sachet-sway motion-safe:focus-visible:animate-sachet-sway block origin-top transition-[translate] duration-150 active:translate-y-0.5"
       >
         <span
           className={`sachet-crimp flex min-h-[4.5rem] w-[9.25rem] flex-col justify-center px-3 py-3 ${colour}`}
         >
-          <span className="text-[0.8rem] leading-tight font-extrabold tracking-wide uppercase">
+          {/* the sachet for the shelf being browsed is underlined like a ticked item */}
+          <span className="text-[0.8rem] leading-tight font-extrabold tracking-wide uppercase decoration-[3px] underline-offset-[5px] group-aria-[current=page]:underline">
             {label}
           </span>
           <span className="tabular mt-0.5 text-xs font-semibold opacity-90">{detail}</span>
         </span>
-      </Link>
+      </SachetLink>
     </li>
   );
 }
@@ -72,7 +72,7 @@ export async function SachetStrip() {
   return (
     <Strip>
       <Sachet
-        href="/products"
+        category={null}
         label="All products"
         detail={`${total} items`}
         colour="bg-sign text-grille"
@@ -81,7 +81,7 @@ export async function SachetStrip() {
       {categories.map((category, i) => (
         <Sachet
           key={category.id}
-          href={`/products?category=${category.slug}`}
+          category={category.slug}
           label={category.name}
           detail={`${category.productCount} ${category.productCount === 1 ? "item" : "items"}`}
           colour={SACHET_COLOURS[i % SACHET_COLOURS.length]}

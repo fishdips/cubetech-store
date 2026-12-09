@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
+import { EmptyListing } from "@/components/shop/empty-listing";
 import { FilterBar } from "@/components/shop/filter-bar";
 import { EmptyShelfSlots, ProductCard, ShelfStage } from "@/components/shop/product-card";
 import { getCategories, getProductListing } from "@/lib/catalog";
@@ -41,17 +42,23 @@ async function Listing({ searchParams }: { searchParams: PageProps<"/products">[
         <FilterBar filters={filters} categories={categories} />
       </div>
 
-      <ul
-        aria-label="Products"
-        className="bg-grille mt-8 grid grid-cols-2 gap-y-5 rounded-md px-2 pt-2 pb-5 md:grid-cols-4 md:px-5 md:pt-3"
-      >
-        {products.map((product, i) => (
-          <li key={product.id}>
-            <ProductCard product={product} priority={i < 4} />
-          </li>
-        ))}
-        <EmptyShelfSlots count={products.length} />
-      </ul>
+      {products.length === 0 ? (
+        <div className="mt-12">
+          <EmptyListing filters={filters} categoryName={category?.name ?? null} />
+        </div>
+      ) : (
+        <ul
+          aria-label="Products"
+          className="bg-grille mt-8 grid grid-cols-2 gap-y-5 rounded-md px-2 pt-2 pb-5 md:grid-cols-4 md:px-5 md:pt-3"
+        >
+          {products.map((product, i) => (
+            <li key={product.id}>
+              <ProductCard product={product} priority={i < 4} />
+            </li>
+          ))}
+          <EmptyShelfSlots count={products.length} />
+        </ul>
+      )}
     </>
   );
 }
