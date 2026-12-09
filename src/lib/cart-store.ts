@@ -9,7 +9,9 @@ import {
   addItem,
   CART_STORAGE_KEY,
   type CartItem,
+  type CurrentProduct,
   parseStoredCart,
+  reconcileCart,
   removeItem,
   setItemQuantity,
 } from "@/lib/domain/cart";
@@ -78,8 +80,11 @@ export const cartActions = {
   remove(productId: number) {
     write(removeItem(getSnapshot(), productId));
   },
-  replace(items: CartItem[]) {
-    write(items);
+  /** Updates the cart to the store's current products; returns what changed. */
+  reconcile(products: readonly CurrentProduct[]) {
+    const { items, notices } = reconcileCart(getSnapshot(), products);
+    if (notices.length > 0) write(items);
+    return notices;
   },
   clear() {
     write([]);
