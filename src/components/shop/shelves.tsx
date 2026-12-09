@@ -31,7 +31,7 @@ export function Shelves({ shelves }: { shelves: Shelf[] }) {
                   </h3>
                   <Link
                     href={`/products?category=${shelf.slug}`}
-                    className="text-sign flex min-h-11 items-center gap-1.5 pr-1 text-sm font-bold underline-offset-4 hover:underline"
+                    className="text-paper flex min-h-11 items-center gap-1.5 pr-1 text-sm font-bold underline-offset-4 hover:underline"
                   >
                     See all {shelf._count.products}
                     <span className="sr-only"> in {shelf.name}</span>

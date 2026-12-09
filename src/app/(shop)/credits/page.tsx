@@ -11,7 +11,7 @@ export default function CreditsPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-12 sm:px-6 sm:py-16">
       <h1 className="font-sign text-grille text-3xl">Photo credits</h1>
-      <p className="text-muted mt-4 leading-relaxed">
+      <p className="text-muted mt-4 max-w-[65ch] leading-relaxed">
         Kapé Kanto is a fictional store. Our product photos are openly licensed work by the
         photographers below. They show generic items, not products the photographers made or
         endorse. Each photo was cropped, resized and re-encoded; nothing else was changed.
