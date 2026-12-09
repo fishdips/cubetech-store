@@ -12,7 +12,10 @@ import type { ProductCardData } from "@/lib/catalog";
  */
 export function StoreWindow({ featured }: { featured: ProductCardData[] }) {
   return (
-    <section aria-labelledby="window-heading" className="bg-wall px-2 pb-10 md:px-4 md:pb-14">
+    <section
+      aria-labelledby="window-heading"
+      className="bg-wall painted px-2 pb-10 md:px-4 md:pb-14"
+    >
       <div className="mx-auto max-w-6xl">
         {/* window frame */}
         <div className="border-shelf bg-grille relative flex flex-col overflow-hidden rounded-md border-[6px] md:border-[10px]">
@@ -20,7 +23,7 @@ export function StoreWindow({ featured }: { featured: ProductCardData[] }) {
           <div aria-hidden="true" className="grille-bars h-6 md:h-9" />
 
           {/* window ledge: first in reading order; above the goods on phones, below them from md up */}
-          <div className="bg-shelf text-grille px-5 py-5 md:order-last md:flex md:items-end md:justify-between md:gap-8 md:px-8 md:py-7">
+          <div className="bg-shelf painted text-grille px-5 py-5 md:order-last md:flex md:items-end md:justify-between md:gap-8 md:px-8 md:py-7">
             <div>
               <h1
                 id="window-heading"
@@ -35,10 +38,10 @@ export function StoreWindow({ featured }: { featured: ProductCardData[] }) {
             </div>
             <Link
               href="/products"
-              className="bg-grille text-sign hover:bg-wall-deep mt-4 inline-flex min-h-12 shrink-0 items-center gap-2 rounded-md px-5 font-extrabold transition-colors md:mt-0"
+              className="bg-grille text-sign hover:bg-wall-deep group mt-4 inline-flex min-h-12 shrink-0 items-center gap-2 rounded-md px-5 font-extrabold transition-[background-color,translate] duration-150 active:translate-y-px md:mt-0"
             >
               Browse the shelves
-              <ArrowRightIcon className="size-5" />
+              <ArrowRightIcon className="size-5 transition-transform duration-300 ease-(--ease-out-expo) group-hover:translate-x-1" />
             </Link>
           </div>
 
@@ -48,7 +51,7 @@ export function StoreWindow({ featured }: { featured: ProductCardData[] }) {
               {/* a true fact about the store, not an invented promo */}
               <Link
                 href="/products"
-                className="bg-kraft text-grille relative inline-flex rotate-2 flex-col rounded-sm px-3.5 py-2 transition-transform duration-300 ease-(--ease-out-expo) hover:rotate-0 md:px-5 md:py-3"
+                className="bg-kraft painted text-grille group relative inline-flex rotate-2 flex-col rounded-sm px-3.5 py-2 transition-transform duration-300 ease-(--ease-out-expo) hover:rotate-0 md:px-5 md:py-3"
               >
                 <span
                   aria-hidden="true"
@@ -59,7 +62,7 @@ export function StoreWindow({ featured }: { featured: ProductCardData[] }) {
                 </span>
                 <span className="mt-1.5 flex items-center gap-1 text-xs leading-snug font-bold md:text-sm">
                   Cash on delivery, no account needed
-                  <ArrowRightIcon className="size-4 shrink-0" />
+                  <ArrowRightIcon className="size-4 shrink-0 transition-transform duration-300 ease-(--ease-out-expo) group-hover:translate-x-1" />
                 </span>
               </Link>
             </div>
@@ -85,7 +88,7 @@ export function StoreWindow({ featured }: { featured: ProductCardData[] }) {
 
 export function StoreWindowFallback() {
   return (
-    <section aria-hidden="true" className="bg-wall px-2 pb-10 md:px-4 md:pb-14">
+    <section aria-hidden="true" className="bg-wall painted px-2 pb-10 md:px-4 md:pb-14">
       <div className="border-shelf bg-grille mx-auto h-[40rem] max-w-6xl rounded-md border-[6px] md:h-[34rem] md:border-[10px]" />
     </section>
   );

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { ArrowRightIcon } from "@/components/icons";
+
 import type { ProductCardData } from "@/lib/catalog";
 import { formatPrice } from "@/lib/domain/money";
 import { stockLabel, stockStatus } from "@/lib/domain/stock";
@@ -27,12 +29,12 @@ export function ProductCard({
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="group flex h-full flex-col"
+      className="group flex h-full flex-col rounded-sm"
       aria-label={`${product.name}, ${formatPrice(product.priceCents)}, ${stockLabel(product.stock)}`}
     >
       {/* the framed photo standing on its stretch of shelf board */}
       <ShelfStage>
-        <div className="bg-paper relative aspect-[5/4] overflow-hidden rounded-[2px] p-1 transition-transform duration-500 ease-(--ease-out-expo) group-hover:-translate-y-1">
+        <div className="bg-paper relative aspect-[5/4] overflow-hidden rounded-[2px] p-1 transition-[translate] duration-500 ease-(--ease-out-expo) group-hover:-translate-y-1 group-focus-visible:-translate-y-1">
           <div className="relative h-full w-full overflow-hidden">
             <Image
               src={product.imageUrl}
@@ -42,16 +44,24 @@ export function ProductCard({
               preload={priority}
               loading={priority ? "eager" : "lazy"}
               unoptimized={isDrawing}
-              className={`${isDrawing ? "object-contain p-2" : "object-cover"} ${
-                soldOut ? "opacity-45 grayscale" : ""
-              }`}
+              className={`transition-[scale] duration-700 ease-(--ease-out-expo) group-hover:scale-[1.06] ${
+                isDrawing ? "object-contain p-2" : "object-cover"
+              } ${soldOut ? "opacity-45 grayscale" : ""}`}
             />
+            {/* appears on hover / keyboard focus: says what clicking does */}
+            <span
+              aria-hidden="true"
+              className="bg-grille/90 text-paper absolute right-1.5 bottom-1.5 flex translate-y-1 items-center gap-1 rounded-sm px-2 py-1 text-xs font-bold opacity-0 transition-[opacity,translate] duration-300 ease-(--ease-out-expo) group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+            >
+              View
+              <ArrowRightIcon className="size-3.5" />
+            </span>
           </div>
         </div>
       </ShelfStage>
 
       {/* the paper price tag, hanging from the board's edge */}
-      <div className="bg-paper text-ink relative mx-2 flex flex-1 flex-col rounded-b-md px-3 pt-2.5 pb-3">
+      <div className="bg-paper text-ink motion-safe:group-hover:animate-tag-swing relative mx-2 flex flex-1 origin-top flex-col rounded-b-md px-3 pt-2.5 pb-3">
         <span
           className={`tabular text-lg leading-tight font-extrabold whitespace-nowrap sm:text-xl ${
             soldOut ? "text-muted" : "text-paint"
