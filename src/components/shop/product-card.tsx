@@ -5,75 +5,91 @@ import type { ProductCardData } from "@/lib/catalog";
 import { formatPrice } from "@/lib/domain/money";
 import { stockLabel, stockStatus } from "@/lib/domain/stock";
 
+// Grid cells are ~25% of the 72rem container on desktop and ~50% of the screen on phones.
+const IMAGE_SIZES = "(min-width: 1152px) 280px, (min-width: 768px) 25vw, 50vw";
+
 /**
- * A product standing on a wooden shelf with a paper price tag hanging from the shelf edge.
- * Sold-out goods fade back and their tag says so (they stay visible, but can't be ordered).
+ * A product on a store shelf: its photo framed like a print standing on the wooden board, and
+ * a paper price tag hanging from the board's edge. Sold-out goods fade back; their tag says so.
  */
 export function ProductCard({
   product,
   priority = false,
-  compact = false,
 }: {
   product: ProductCardData;
   /** Load the image immediately (only for goods visible on first paint). */
   priority?: boolean;
-  /** Shorter shelf stage, used in the store window so the headline stays on screen. */
-  compact?: boolean;
 }) {
   const status = stockStatus(product.stock);
   const soldOut = status === "out";
+  const isDrawing = product.imageUrl.endsWith(".svg");
 
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="group flex h-full flex-col outline-offset-4"
+      className="group flex h-full flex-col"
       aria-label={`${product.name}, ${formatPrice(product.priceCents)}, ${stockLabel(product.stock)}`}
     >
-      {/* the good on its shelf */}
-      <div
-        className={`border-shelf relative flex ${compact ? "aspect-[4/3] sm:aspect-[3/2]" : "aspect-[5/4]"} items-end justify-center border-b-[10px] px-4 pt-4`}
-      >
-        <Image
-          src={product.imageUrl}
-          alt=""
-          width={240}
-          height={240}
-          preload={priority}
-          loading={priority ? "eager" : "lazy"}
-          unoptimized={product.imageUrl.endsWith(".svg")}
-          className={`h-auto max-h-full w-full max-w-[11rem] object-contain object-bottom transition-transform duration-500 ease-(--ease-out-expo) group-hover:-translate-y-1.5 ${
-            soldOut ? "opacity-40 grayscale" : ""
-          }`}
-        />
-      </div>
+      {/* the framed photo standing on its stretch of shelf board */}
+      <ShelfStage>
+        <div className="bg-paper relative aspect-[5/4] overflow-hidden rounded-[2px] p-1 transition-transform duration-500 ease-(--ease-out-expo) group-hover:-translate-y-1">
+          <div className="relative h-full w-full overflow-hidden">
+            <Image
+              src={product.imageUrl}
+              alt=""
+              fill
+              sizes={IMAGE_SIZES}
+              preload={priority}
+              loading={priority ? "eager" : "lazy"}
+              unoptimized={isDrawing}
+              className={`${isDrawing ? "object-contain p-2" : "object-cover"} ${
+                soldOut ? "opacity-45 grayscale" : ""
+              }`}
+            />
+          </div>
+        </div>
+      </ShelfStage>
 
-      {/* the paper price tag, hanging from the shelf edge */}
-      <div className="bg-paper text-ink relative mx-2 -mt-px flex flex-1 flex-col rounded-b-md px-3 pt-3 pb-3.5">
+      {/* the paper price tag, hanging from the board's edge */}
+      <div className="bg-paper text-ink relative mx-2 flex flex-1 flex-col rounded-b-md px-3 pt-2.5 pb-3">
         <span
-          aria-hidden="true"
-          className="border-grille/60 bg-concrete absolute top-1.5 left-1/2 size-2 -translate-x-1/2 rounded-full border"
-        />
-        <span className="text-muted mt-1 text-[0.7rem] font-bold tracking-wider uppercase">
-          {product.category.name}
+          className={`tabular text-lg leading-tight font-extrabold whitespace-nowrap sm:text-xl ${
+            soldOut ? "text-muted" : "text-paint"
+          }`}
+        >
+          {formatPrice(product.priceCents)}
         </span>
-        <span className="mt-0.5 text-[0.95rem] leading-snug font-bold group-hover:underline">
+        <span className="mt-1 line-clamp-2 text-sm leading-snug font-bold group-hover:underline">
           {product.name}
         </span>
-        <span className="mt-auto flex flex-col gap-0.5 pt-2">
-          <span
-            className={`tabular text-lg font-extrabold whitespace-nowrap ${soldOut ? "text-muted" : "text-paint"}`}
-          >
-            {formatPrice(product.priceCents)}
-          </span>
-          <span
-            className={`text-xs font-bold ${
-              status === "out" ? "text-paint" : status === "low" ? "text-low" : "text-wall"
-            }`}
-          >
-            {stockLabel(product.stock)}
-          </span>
+        <span
+          className={`mt-auto flex items-center gap-1.5 pt-2 text-xs font-bold ${
+            status === "out" ? "text-paint" : status === "low" ? "text-low" : "text-wall"
+          }`}
+        >
+          <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-current" />
+          {stockLabel(product.stock)}
         </span>
       </div>
     </Link>
   );
+}
+
+/** One stretch of shelf: goods stand on a wooden board. Empty stretches keep the board whole. */
+export function ShelfStage({ children }: { children?: React.ReactNode }) {
+  return (
+    <div className="border-shelf -mx-px border-b-[10px] px-2.5 pt-3 sm:px-3">
+      {children ?? <div aria-hidden="true" className="aspect-[5/4]" />}
+    </div>
+  );
+}
+
+/** Pads a short shelf with empty board so the shelf runs the full width (multiple of 4 cells). */
+export function EmptyShelfSlots({ count }: { count: number }) {
+  const missing = (4 - (count % 4)) % 4;
+  return Array.from({ length: missing }, (_, i) => (
+    <li key={`empty-${i}`} aria-hidden="true">
+      <ShelfStage />
+    </li>
+  ));
 }

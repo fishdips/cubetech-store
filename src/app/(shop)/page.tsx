@@ -5,7 +5,11 @@ import { StoreWindow, StoreWindowFallback } from "@/components/shop/store-window
 import { getFeaturedProducts, getShelves } from "@/lib/catalog";
 
 async function HomeContent() {
-  const [featured, shelves] = await Promise.all([getFeaturedProducts(4), getShelves(4)]);
+  const featured = await getFeaturedProducts(4);
+  const shelves = await getShelves(
+    4,
+    featured.map((product) => product.id),
+  );
   return (
     <>
       <StoreWindow featured={featured} />
