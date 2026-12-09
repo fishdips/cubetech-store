@@ -6,3 +6,16 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # Only minor and patch updates. Major versions (e.g. TypeScript 5 -> 7) can contain
+    # breaking changes and are upgraded deliberately, not automatically.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    # Packages that must stay on the same version are updated together in one PR.
+    groups:
+      tailwind:
+        patterns: ["tailwindcss", "@tailwindcss/*"]
+      prisma:
+        patterns: ["prisma", "@prisma/*"]
+      next:
+        patterns: ["next", "eslint-config-next"]
