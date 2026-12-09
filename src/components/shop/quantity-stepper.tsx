@@ -43,6 +43,8 @@ export function QuantityStepper({
   }
   const inputId = useId();
   const s = SIZES[size];
+  // "Quantity of Hand Burr Grinder" -> "Increase quantity of Hand Burr Grinder"
+  const named = label.charAt(0).toLowerCase() + label.slice(1);
   const step = `border-grille text-grille hover:bg-grille/10 flex shrink-0 items-center justify-center rounded-md border-2 font-extrabold transition-[background-color,translate] duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent ${s.button}`;
 
   function commit(next: number) {
@@ -65,7 +67,7 @@ export function QuantityStepper({
           className={step}
           onClick={() => commit(value - 1)}
           disabled={value <= 1}
-          aria-label={`Decrease ${label.toLowerCase()}`}
+          aria-label={`Decrease ${named}`}
         >
           −
         </button>
@@ -90,7 +92,7 @@ export function QuantityStepper({
           className={step}
           onClick={() => commit(value + 1)}
           disabled={value >= max}
-          aria-label={`Increase ${label.toLowerCase()}`}
+          aria-label={`Increase ${named}`}
         >
           +
         </button>
