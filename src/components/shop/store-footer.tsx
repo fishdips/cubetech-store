@@ -43,26 +43,28 @@ export function StoreFooter() {
           </ul>
         </div>
 
-        <address className="not-italic">
+        <div>
           <h2 className="text-sign text-sm font-extrabold tracking-wider uppercase">
             Visit the store
           </h2>
           <p className="text-wall-tint mt-1 text-xs">Fictional details for this demo store</p>
-          <ul className="mt-4 space-y-3 text-sm">
-            <li className="flex gap-2.5">
-              <PinIcon className="text-sign mt-0.5 size-4.5 shrink-0" />
-              <span>12 Mabini Street, Barangay San Roque, Cebu City 6000</span>
-            </li>
-            <li className="flex gap-2.5">
-              <PhoneIcon className="text-sign mt-0.5 size-4.5 shrink-0" />
-              <span className="tabular">+63 900 000 0000</span>
-            </li>
-            <li className="flex gap-2.5">
-              <MailIcon className="text-sign mt-0.5 size-4.5 shrink-0" />
-              <span>hello@kapekanto.example</span>
-            </li>
-          </ul>
-        </address>
+          <address className="not-italic">
+            <ul className="mt-4 space-y-3 text-sm">
+              <li className="flex gap-2.5">
+                <PinIcon className="text-sign mt-0.5 size-4.5 shrink-0" />
+                <span>12 Mabini Street, Barangay San Roque, Cebu City 6000</span>
+              </li>
+              <li className="flex gap-2.5">
+                <PhoneIcon className="text-sign mt-0.5 size-4.5 shrink-0" />
+                <span className="tabular">+63 900 000 0000</span>
+              </li>
+              <li className="flex gap-2.5">
+                <MailIcon className="text-sign mt-0.5 size-4.5 shrink-0" />
+                <span>hello@kapekanto.example</span>
+              </li>
+            </ul>
+          </address>
+        </div>
 
         <div>
           <h2 className="text-sign text-sm font-extrabold tracking-wider uppercase">Follow us</h2>
@@ -93,7 +95,10 @@ export function StoreFooter() {
             Kapé Kanto is a fictional store built for a web development assessment. No real orders
             or payments.
           </p>
-          <Link href="/admin" className="text-paper font-semibold underline">
+          <Link
+            href="/admin"
+            className="text-paper inline-flex min-h-11 items-center font-semibold underline"
+          >
             Store admin
           </Link>
         </div>

@@ -14,6 +14,7 @@
   --color-paint: #c42a1f; /* sign-painter red (large lettering, prices) */
   --color-grille: #16233a; /* window interior and iron grille */
   --color-shelf: #e4c690; /* pale wooden shelf boards */
+  --color-kraft: #d2a86a; /* cardboard for hand-lettered signs */
   --color-concrete: #eaefea; /* painted concrete wall inside the store */
   --color-paper: #fffdf6; /* paper price tags */
   --color-ink: #15202b; /* body text */
@@ -49,9 +50,11 @@
     color: var(--color-grille);
   }
 
+  /* Two-tone ring: yellow with a navy halo reads on green, navy, concrete and yellow alike */
   :focus-visible {
-    outline: 3px solid var(--color-sachet-sky);
-    outline-offset: 3px;
+    outline: 3px solid var(--color-sign);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--color-grille);
     border-radius: 2px;
   }
 

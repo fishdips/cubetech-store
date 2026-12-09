@@ -10,8 +10,6 @@ import type { ProductCardData } from "@/lib/catalog";
  * headline and the way in. A roll-up shutter lifts once when the page opens.
  */
 export function StoreWindow({ featured }: { featured: ProductCardData[] }) {
-  const promo = featured[0];
-
   return (
     <section aria-labelledby="window-heading" className="bg-wall px-2 pb-10 sm:px-4 sm:pb-14">
       <div className="mx-auto max-w-6xl">
@@ -20,26 +18,25 @@ export function StoreWindow({ featured }: { featured: ProductCardData[] }) {
           {/* iron grille across the top of the opening */}
           <div aria-hidden="true" className="grille-bars h-6 sm:h-9" />
 
-          {/* cardboard promo sign taped to the glass */}
-          {promo && (
-            <div className="absolute top-4 right-3 z-10 max-w-[62%] sm:top-7 sm:right-8 sm:max-w-sm">
-              <Link
-                href={`/products/${promo.slug}`}
-                className="bg-paper text-grille relative inline-flex rotate-2 flex-col rounded-sm px-3.5 py-2 transition-transform duration-300 ease-(--ease-out-expo) hover:rotate-0 sm:px-5 sm:py-3"
-              >
-                <span
-                  aria-hidden="true"
-                  className="bg-sign/80 absolute -top-2 left-1/2 h-4 w-14 -translate-x-1/2 rotate-3"
-                />
-                <span className="font-sign text-paint text-base leading-none sm:text-xl">
-                  Bagong dating!
-                </span>
-                <span className="mt-1 text-xs leading-snug font-bold sm:text-sm">
-                  Fresh {promo.name} on the shelf <span aria-hidden="true">→</span>
-                </span>
-              </Link>
-            </div>
-          )}
+          {/* cardboard sign taped to the glass: a true fact about the store, not an invented promo */}
+          <div className="absolute top-4 left-3 z-10 max-w-[62%] sm:top-7 sm:left-8 sm:max-w-sm">
+            <Link
+              href="/products"
+              className="bg-kraft text-grille relative inline-flex -rotate-2 flex-col rounded-sm px-3.5 py-2 transition-transform duration-300 ease-(--ease-out-expo) hover:rotate-0 sm:px-5 sm:py-3"
+            >
+              <span
+                aria-hidden="true"
+                className="bg-sign/80 absolute -top-2 left-1/2 h-4 w-14 -translate-x-1/2 rotate-3"
+              />
+              <span className="font-sign decoration-paint text-base leading-none underline decoration-[3px] underline-offset-4 sm:text-xl">
+                Bayad pagdating!
+              </span>
+              <span className="mt-1.5 flex items-center gap-1 text-xs leading-snug font-bold sm:text-sm">
+                Cash on delivery, no account needed
+                <ArrowRightIcon className="size-4 shrink-0" />
+              </span>
+            </Link>
+          </div>
 
           {/* the shelf of featured goods: one row, scrolls sideways on phones */}
           <h2 className="sr-only">Featured products</h2>

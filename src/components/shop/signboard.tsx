@@ -28,7 +28,7 @@ export function Signboard() {
           <nav aria-label="Main" className="flex items-center gap-1 sm:gap-2">
             <Link
               href="/products"
-              className="hover:bg-grille/10 hidden rounded-md px-3 py-2.5 text-sm font-bold sm:block"
+              className="hover:bg-grille/10 hidden min-h-11 items-center rounded-md px-3 text-sm font-bold sm:flex"
             >
               Shop all
             </Link>
