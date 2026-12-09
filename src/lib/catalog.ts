@@ -11,7 +11,9 @@ import "server-only";
 
 import { connection } from "next/server";
 
+import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
+import { type ListingFilters, MAX_LISTING_RESULTS, type SortOption } from "@/lib/domain/listing";
 
 const productCard = {
   id: true,
@@ -73,6 +75,32 @@ export async function getShelves(perShelf = 4) {
         select: productCard,
       },
     },
+  });
+}
+
+const LISTING_ORDER: Record<SortOption, Prisma.ProductOrderByWithRelationInput[]> = {
+  featured: [{ isFeatured: "desc" }, { id: "asc" }],
+  newest: [{ createdAt: "desc" }, { id: "desc" }],
+  "price-asc": [{ priceCents: "asc" }, { id: "asc" }],
+  "price-desc": [{ priceCents: "desc" }, { id: "asc" }],
+};
+
+/**
+ * The product listing: active products matching the search text (case-insensitive, name only)
+ * and category, in the chosen order. Filters must come from parseListingParams.
+ * Prisma sends every value as a query parameter, so search text cannot change the SQL.
+ */
+export async function getProductListing(filters: ListingFilters) {
+  await connection();
+  const where: Prisma.ProductWhereInput = { isActive: true };
+  if (filters.q) where.name = { contains: filters.q, mode: "insensitive" };
+  if (filters.category) where.category = { slug: filters.category };
+
+  return db.product.findMany({
+    where,
+    orderBy: LISTING_ORDER[filters.sort],
+    take: MAX_LISTING_RESULTS,
+    select: productCard,
   });
 }
 
