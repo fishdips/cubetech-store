@@ -19,7 +19,28 @@ Zod · Vitest · Vercel
 
 Backend database: Supabase Postgres, accessed only from the Next.js server through Prisma. The
 cart is kept in the browser's localStorage for display, and the server re-checks every price and
-stock level when an order is placed. _Details and limitations: added in Batch 1.2._
+stock level when an order is placed.
+
+**Data model** (diagram: [docs/architecture.drawio](docs/architecture.drawio)):
+
+| Table         | Purpose                                                                          |
+| ------------- | -------------------------------------------------------------------------------- |
+| `categories`  | Product categories; names are unique ignoring case                               |
+| `products`    | Catalogue; price in centavos, stock, active flag; belongs to one category        |
+| `orders`      | One row per checkout: customer details, payment method, status, total            |
+| `order_items` | Lines of an order with a snapshot of the product name and unit price at checkout |
+
+There is no customers table: the customer list is derived from orders, grouped by email.
+
+**Rules enforced by the database itself** (not only by the app):
+
+- prices are whole centavos and greater than zero; stock can never go below zero
+- a line total always equals unit price × quantity
+- a category that still has products, or a product that appears in an order, cannot be deleted
+- row level security is on for every table, so Supabase's public APIs cannot read shop data
+
+**Limitations:** one Supabase project serves both local development and the deployed site, so
+`db:reset` affects the live demo data too.
 
 ## Getting started
 
@@ -31,16 +52,29 @@ cp .env.example .env   # then fill in your own values
 npm run dev            # http://localhost:3000
 ```
 
-_Database migration and seed commands: added in Batch 1.2._
+Then create the tables and sample data in your Supabase database:
+
+```bash
+npm run db:migrate     # apply migrations in prisma/migrations
+npm run db:seed        # add the Kapé Kanto catalogue (3 categories, 14 products)
+```
+
+The database connection is encrypted and verified against Supabase's public root CA
+(`prisma/certs/supabase-ca.crt`).
 
 ### Scripts
 
-| Command          | What it does                                      |
-| ---------------- | ------------------------------------------------- |
-| `npm run dev`    | Start the development server                      |
-| `npm run build`  | Production build                                  |
-| `npm run check`  | Lint + typecheck + format check (run before a PR) |
-| `npm run format` | Format all files with Prettier                    |
+| Command              | What it does                                                              |
+| -------------------- | ------------------------------------------------------------------------- |
+| `npm run dev`        | Start the development server                                              |
+| `npm run build`      | Production build                                                          |
+| `npm run check`      | Lint + typecheck + format check (run before a PR)                         |
+| `npm run format`     | Format all files with Prettier                                            |
+| `npm run db:migrate` | Apply database migrations                                                 |
+| `npm run db:status`  | Show which migrations are applied                                         |
+| `npm run db:seed`    | Add missing sample data (never overwrites edits)                          |
+| `npm run db:reset`   | Delete all orders, products and categories, then reseed (asks to confirm) |
+| `npm run db:studio`  | Browse the database in Prisma Studio                                      |
 
 ## Environment variables
 
