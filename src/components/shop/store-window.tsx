@@ -25,7 +25,7 @@ export function StoreWindow({ featured }: { featured: ProductCardData[] }) {
             <div className="absolute top-4 right-3 z-10 max-w-[62%] sm:top-7 sm:right-8 sm:max-w-sm">
               <Link
                 href={`/products/${promo.slug}`}
-                className="bg-shelf text-grille relative inline-flex rotate-2 flex-col rounded-sm px-3.5 py-2 transition-transform duration-300 ease-(--ease-out-expo) hover:rotate-0 sm:px-5 sm:py-3"
+                className="bg-paper text-grille relative inline-flex rotate-2 flex-col rounded-sm px-3.5 py-2 transition-transform duration-300 ease-(--ease-out-expo) hover:rotate-0 sm:px-5 sm:py-3"
               >
                 <span
                   aria-hidden="true"
