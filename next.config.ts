@@ -16,6 +16,11 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // The database client reads the Supabase root CA from disk at runtime (src/lib/prisma-client.ts).
+  // Vercel only ships files the build can see being imported, so list it for every route.
+  outputFileTracingIncludes: {
+    "/**": ["./prisma/certs/supabase-ca.crt"],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   // Don't advertise the framework in an "X-Powered-By" header.
