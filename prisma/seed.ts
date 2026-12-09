@@ -64,7 +64,7 @@ async function seed() {
         slug: p.slug,
         name: p.name,
         description: p.description,
-        imageUrl: `/images/products/${p.slug}.svg`,
+        imageUrl: `/images/products/${p.imageFile ?? `${p.slug}.webp`}`,
         priceCents: p.priceCents,
         stock: p.stock,
         isActive: p.isActive ?? true,

@@ -95,12 +95,20 @@ export function StoreFooter() {
             Kapé Kanto is a fictional store built for a web development assessment. No real orders
             or payments.
           </p>
-          <Link
-            href="/admin"
-            className="text-paper inline-flex min-h-11 items-center font-semibold underline"
-          >
-            Store admin
-          </Link>
+          <div className="flex gap-5">
+            <Link
+              href="/credits"
+              className="text-paper inline-flex min-h-11 items-center font-semibold underline"
+            >
+              Photo credits
+            </Link>
+            <Link
+              href="/admin"
+              className="text-paper inline-flex min-h-11 items-center font-semibold underline"
+            >
+              Store admin
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

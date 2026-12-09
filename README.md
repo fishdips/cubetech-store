@@ -116,6 +116,12 @@ _Manual acceptance test log: added in Batch 4.3._
 
 _Added in Batch 4.4._
 
+## Image credits
+
+Product photos are openly licensed (CC0, public domain or CC BY) and credited on the `/credits`
+page; the list lives in `src/lib/image-credits.ts`. Each was cropped, resized and re-encoded as
+WebP with metadata removed. The tote bag and sticker pack images are original drawings.
+
 ## AI and tools disclosure
 
 This project was built with AI assistance from Claude (Anthropic), used for planning, code
