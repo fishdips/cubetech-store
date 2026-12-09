@@ -5,6 +5,8 @@
 // link still shows a useful page and no raw text reaches the database query.
 import { z } from "zod";
 
+import { isSlug } from "./slug";
+
 /** Longest search text we act on; longer input is cut, not rejected. */
 export const MAX_SEARCH_LENGTH = 60;
 
@@ -42,11 +44,9 @@ const searchText = firstValue.transform((value) =>
   (value ?? "").replace(/\s+/g, " ").trim().slice(0, MAX_SEARCH_LENGTH).trim(),
 );
 
-// Slugs are lower-case letters, digits and single hyphens (see prisma/seed-data.ts).
-const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const categorySlug = firstValue.transform((value) => {
   const slug = value?.trim().toLowerCase();
-  return slug && slug.length <= 80 && SLUG_PATTERN.test(slug) ? slug : null;
+  return slug && slug.length <= 80 && isSlug(slug) ? slug : null;
 });
 
 const sortOption = firstValue.transform((value): SortOption =>

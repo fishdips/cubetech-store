@@ -10,10 +10,12 @@
 import "server-only";
 
 import { connection } from "next/server";
+import { cache } from "react";
 
 import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { type ListingFilters, MAX_LISTING_RESULTS, type SortOption } from "@/lib/domain/listing";
+import { isSlug } from "@/lib/domain/slug";
 
 const productCard = {
   id: true,
@@ -100,6 +102,36 @@ export async function getProductListing(filters: ListingFilters) {
     where,
     orderBy: LISTING_ORDER[filters.sort],
     take: MAX_LISTING_RESULTS,
+    select: productCard,
+  });
+}
+
+/**
+ * One product for its detail page, active or not: the page decides what an inactive product
+ * shows (a "no longer available" notice, never a price or an add-to-cart button). Returns null
+ * for a malformed or unknown slug. cache() lets the page and its metadata share one query.
+ */
+export const getProductBySlug = cache(async (slug: string) => {
+  await connection();
+  if (!isSlug(slug)) return null;
+  return db.product.findUnique({
+    where: { slug },
+    select: {
+      ...productCard,
+      description: true,
+      isActive: true,
+      category: { select: { id: true, name: true, slug: true } },
+    },
+  });
+});
+
+/** Other active products from the same category, for "More from this shelf". */
+export async function getRelatedProducts(categoryId: number, excludeProductId: number, limit = 4) {
+  await connection();
+  return db.product.findMany({
+    where: { isActive: true, categoryId, id: { not: excludeProductId } },
+    orderBy: [{ isFeatured: "desc" }, { stock: "desc" }, { id: "asc" }],
+    take: limit,
     select: productCard,
   });
 }
