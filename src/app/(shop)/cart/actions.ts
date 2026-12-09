@@ -25,7 +25,7 @@ export async function getCartProducts(ids: unknown): Promise<CartProduct[]> {
   const parsed = idsSchema.safeParse(ids);
   if (!parsed.success || parsed.data.length === 0) return [];
 
-  return db.product.findMany({
+  const products = await db.product.findMany({
     where: { id: { in: parsed.data } },
     select: {
       id: true,
@@ -37,4 +37,8 @@ export async function getCartProducts(ids: unknown): Promise<CartProduct[]> {
       stock: true,
     },
   });
+  // Retired products only need a name (for "no longer sold"); their price and stock stay private.
+  return products.map((product) =>
+    product.isActive ? product : { ...product, priceCents: 0, stock: 0 },
+  );
 }
