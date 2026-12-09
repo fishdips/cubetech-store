@@ -44,7 +44,7 @@ There is no customers table: the customer list is derived from orders, grouped b
 
 ## Getting started
 
-Requirements: Node.js 20.9 or newer, a Supabase project.
+Requirements: Node.js 24 or newer, a Supabase project.
 
 ```bash
 npm install
@@ -68,7 +68,8 @@ The database connection is encrypted and verified against Supabase's public root
 | -------------------- | ------------------------------------------------------------------------- |
 | `npm run dev`        | Start the development server                                              |
 | `npm run build`      | Production build                                                          |
-| `npm run check`      | Lint + typecheck + format check (run before a PR)                         |
+| `npm run check`      | Lint + typecheck + format check + tests (run before a PR)                 |
+| `npm test`           | Run the automated tests once (`npm run test:watch` reruns on save)        |
 | `npm run format`     | Format all files with Prettier                                            |
 | `npm run db:migrate` | Apply database migrations                                                 |
 | `npm run db:status`  | Show which migrations are applied                                         |
@@ -105,7 +106,11 @@ _Added in Batch 4.4._
 
 ## Test log
 
-_Added in Batch 4.3._
+Automated tests (Vitest) cover the business rules in `src/lib/domain`: money calculations
+(including the PHP 325.50 example), every order status transition, order numbers and tokens,
+and all checkout/admin validation rules. Run them with `npm test`.
+
+_Manual acceptance test log: added in Batch 4.3._
 
 ## Known issues and unfinished work
 

@@ -26,7 +26,7 @@ deploys to production on Vercel; every pull request gets a preview URL.
 | ----- | --------------------------------------------------------------------------------------------------- | ------ |
 | 1.1   | Project setup, tooling, route structure, security baseline, docs                                    | ✅     |
 | 1.2   | Prisma schema + migration on Supabase, seed (3 categories, 12+ products incl. inactive and 0 stock) | ✅     |
-| 1.3   | Domain core: money in centavos, order status machine, Zod schemas with input limits, Vitest tests   |        |
+| 1.3   | Domain core: money in centavos, order status machine, Zod schemas with input limits, Vitest tests   | ✅     |
 | 1.4   | Visual identity, layout (header, nav, footer), home page                                            |        |
 | 1.5   | First deploy to Vercel with Supabase env vars                                                       |        |
 
