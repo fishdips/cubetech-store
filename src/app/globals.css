@@ -21,6 +21,7 @@
   --color-sachet-magenta: #c2185b;
   --color-sachet-orange: #e8711c;
   --color-sachet-sky: #17699f;
+  --color-low: #a24a0c; /* "only a few left" text on paper */
 
   --font-sign: var(--font-bungee), "Bungee", sans-serif;
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
@@ -80,4 +81,33 @@
     conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% /
       calc(2 * var(--crimp)) 100%;
   mask-composite: intersect;
+}
+
+/* The roll-up store shutter lifts once when the page opens. */
+@keyframes shutter-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-101%);
+  }
+}
+
+@utility shutter {
+  background: repeating-linear-gradient(
+    to bottom,
+    #a9b4bb 0 10px,
+    #8794a0 10px 12px,
+    #c3ccd2 12px 14px
+  );
+  animation: shutter-up 1.1s var(--ease-out-expo) 0.25s both;
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+/* The iron grille across the top of the store window */
+@utility grille-bars {
+  background: repeating-linear-gradient(to right, transparent 0 22px, var(--color-wall) 22px 27px);
 }

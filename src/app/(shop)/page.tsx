@@ -1,13 +1,23 @@
-// Temporary home page. Replaced by the real storefront in Batch 1.4.
+import { Suspense } from "react";
+
+import { Shelves } from "@/components/shop/shelves";
+import { StoreWindow, StoreWindowFallback } from "@/components/shop/store-window";
+import { getFeaturedProducts, getShelves } from "@/lib/catalog";
+
+async function HomeContent() {
+  const [featured, shelves] = await Promise.all([getFeaturedProducts(4), getShelves(4)]);
+  return (
+    <>
+      <StoreWindow featured={featured} />
+      <Shelves shelves={shelves} />
+    </>
+  );
+}
+
 export default function HomePage() {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center gap-3 px-6 py-24">
-      <p className="text-sm tracking-wide text-neutral-500 uppercase">Opening soon</p>
-      <h1 className="text-4xl font-semibold tracking-tight">Kapé Kanto</h1>
-      <p className="text-neutral-600">
-        Your neighbourhood coffee corner, online. A fictional store built for a web development
-        assessment.
-      </p>
-    </main>
+    <Suspense fallback={<StoreWindowFallback />}>
+      <HomeContent />
+    </Suspense>
   );
 }
