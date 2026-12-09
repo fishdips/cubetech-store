@@ -4,10 +4,9 @@ import { getCategories } from "@/lib/catalog";
 
 // Packaging colours cycle across categories; text colour is chosen per sachet for contrast.
 const SACHET_COLOURS = [
-  "bg-sachet-magenta text-paper",
-  "bg-sachet-orange text-grille",
-  "bg-sachet-sky text-paper",
-  "bg-paint text-paper",
+  "bg-sachet-terra text-paper",
+  "bg-sachet-teal text-paper",
+  "bg-sachet-plum text-paper",
 ] as const;
 
 function Sachet({
@@ -32,7 +31,7 @@ function Sachet({
       />
       <Link
         href={href}
-        className={`sachet-crimp flex min-h-[4.5rem] w-[9.25rem] flex-col justify-center px-3 py-3 transition-transform duration-300 ease-(--ease-out-expo) hover:-translate-y-0.5 focus-visible:-translate-y-0.5 ${colour}`}
+        className={`sachet-crimp motion-safe:hover:animate-sachet-sway motion-safe:focus-visible:animate-sachet-sway flex min-h-[4.5rem] w-[9.25rem] origin-top flex-col justify-center px-3 py-3 transition-[translate] duration-150 active:translate-y-0.5 ${colour}`}
       >
         <span className="text-[0.8rem] leading-tight font-extrabold tracking-wide uppercase">
           {label}
@@ -47,7 +46,7 @@ const TILTS = ["-rotate-[1.5deg]", "rotate-[1deg]", "-rotate-[0.5deg]", "rotate-
 
 function Strip({ children }: { children: React.ReactNode }) {
   return (
-    <nav aria-label="Categories" className="bg-wall">
+    <nav aria-label="Categories" className="bg-wall painted">
       <div className="relative mx-auto max-w-6xl">
         {/* the string the sachets hang from */}
         <div

@@ -20,7 +20,7 @@ const SOCIALS = [
 
 export function StoreFooter() {
   return (
-    <footer className="bg-wall-deep text-paper mt-auto">
+    <footer className="bg-wall-deep painted text-paper mt-auto">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:grid-cols-[1.3fr_1fr_1fr] sm:px-6">
         <div>
           <p className="font-sign text-sign text-2xl">Kapé Kanto</p>
@@ -79,7 +79,7 @@ export function StoreFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${label} (demo link, opens in a new tab)`}
-                  className="hover:bg-wall hover:border-sign border-wall-tint/50 flex size-11 items-center justify-center rounded-md border transition-colors"
+                  className="hover:bg-wall hover:border-sign hover:text-sign border-wall-tint/50 flex size-11 items-center justify-center rounded-md border transition-[background-color,border-color,color,translate] duration-150 active:translate-y-px"
                 >
                   <Icon className="size-5" />
                 </a>
