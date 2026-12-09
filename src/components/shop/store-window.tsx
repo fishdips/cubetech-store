@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { ArrowRightIcon } from "@/components/icons";
 import { ProductCard } from "@/components/shop/product-card";
+import { Shutter } from "@/components/shop/shutter";
 import type { ProductCardData } from "@/lib/catalog";
 
 /**
@@ -14,9 +15,32 @@ export function StoreWindow({ featured }: { featured: ProductCardData[] }) {
     <section aria-labelledby="window-heading" className="bg-wall px-2 pb-10 sm:px-4 sm:pb-14">
       <div className="mx-auto max-w-6xl">
         {/* window frame */}
-        <div className="border-shelf bg-grille relative overflow-hidden rounded-md border-[6px] sm:border-[10px]">
+        <div className="border-shelf bg-grille relative flex flex-col overflow-hidden rounded-md border-[6px] sm:border-[10px]">
           {/* iron grille across the top of the opening */}
           <div aria-hidden="true" className="grille-bars h-6 sm:h-9" />
+
+          {/* window ledge: first in reading order, painted last (order-last) */}
+          <div className="bg-shelf text-grille order-last px-5 py-6 sm:flex sm:items-end sm:justify-between sm:gap-8 sm:px-8 sm:py-7">
+            <div>
+              <h1
+                id="window-heading"
+                className="font-sign text-[1.7rem] leading-[1.05] sm:text-[2.6rem]"
+              >
+                Your corner coffee store, now online.
+              </h1>
+              <p className="mt-3 max-w-xl text-[0.95rem] leading-relaxed sm:text-base">
+                Beans from Benguet to Mt. Apo, the gear to brew them, and a mug for your morning
+                kape. Check out as a guest and pay on delivery.
+              </p>
+            </div>
+            <Link
+              href="/products"
+              className="bg-grille text-sign hover:bg-wall-deep mt-5 inline-flex min-h-12 shrink-0 items-center gap-2 rounded-md px-5 font-extrabold transition-colors sm:mt-0"
+            >
+              Browse the shelves
+              <ArrowRightIcon className="size-5" />
+            </Link>
+          </div>
 
           {/* cardboard sign taped to the glass: a true fact about the store, not an invented promo */}
           <div className="absolute top-4 left-3 z-10 max-w-[62%] sm:top-7 sm:left-8 sm:max-w-sm">
@@ -48,31 +72,8 @@ export function StoreWindow({ featured }: { featured: ProductCardData[] }) {
             ))}
           </ul>
 
-          {/* window ledge: headline and the way in */}
-          <div className="bg-shelf text-grille px-5 py-6 sm:flex sm:items-end sm:justify-between sm:gap-8 sm:px-8 sm:py-7">
-            <div>
-              <h1
-                id="window-heading"
-                className="font-sign text-[1.7rem] leading-[1.05] sm:text-[2.6rem]"
-              >
-                Your corner coffee store, now online.
-              </h1>
-              <p className="mt-3 max-w-xl text-[0.95rem] leading-relaxed sm:text-base">
-                Beans from Benguet to Mt. Apo, the gear to brew them, and a mug for your morning
-                kape. Check out as a guest and pay on delivery.
-              </p>
-            </div>
-            <Link
-              href="/products"
-              className="bg-grille text-sign hover:bg-wall-deep mt-5 inline-flex min-h-12 shrink-0 items-center gap-2 rounded-md px-5 font-extrabold transition-colors sm:mt-0"
-            >
-              Browse the shelves
-              <ArrowRightIcon className="size-5" />
-            </Link>
-          </div>
-
-          {/* roll-up shutter: lifts once on load (hidden for reduced motion) */}
-          <div aria-hidden="true" className="shutter pointer-events-none absolute inset-0" />
+          {/* roll-up shutter: lifts once per visit (hidden for reduced motion) */}
+          <Shutter />
         </div>
       </div>
     </section>
