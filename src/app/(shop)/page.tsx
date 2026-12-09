@@ -1,15 +1,12 @@
 import { Suspense } from "react";
 
+import { OrderBoard } from "@/components/shop/order-board";
 import { Shelves } from "@/components/shop/shelves";
 import { StoreWindow, StoreWindowFallback } from "@/components/shop/store-window";
 import { getFeaturedProducts, getShelves } from "@/lib/catalog";
 
 async function HomeContent() {
-  const featured = await getFeaturedProducts(4);
-  const shelves = await getShelves(
-    4,
-    featured.map((product) => product.id),
-  );
+  const [featured, shelves] = await Promise.all([getFeaturedProducts(4), getShelves(4)]);
   return (
     <>
       <StoreWindow featured={featured} />
@@ -20,8 +17,12 @@ async function HomeContent() {
 
 export default function HomePage() {
   return (
-    <Suspense fallback={<StoreWindowFallback />}>
-      <HomeContent />
-    </Suspense>
+    <>
+      <Suspense fallback={<StoreWindowFallback />}>
+        <HomeContent />
+      </Suspense>
+      {/* static: ships in the prerendered shell while the shelves stream in */}
+      <OrderBoard />
+    </>
   );
 }

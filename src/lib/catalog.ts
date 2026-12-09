@@ -53,10 +53,11 @@ export async function getFeaturedProducts(limit = 4) {
 }
 
 /**
- * Each category with a few of its active products, in-stock first (for the home shelves).
- * `excludeIds` keeps goods already shown in the store window from appearing twice.
+ * Each category with a few of its active products (for the home shelves). Goods not already in
+ * the store window come first, then in-stock before sold-out; featured goods only fill a shelf
+ * that would otherwise look half-empty.
  */
-export async function getShelves(perShelf = 4, excludeIds: number[] = []) {
+export async function getShelves(perShelf = 4) {
   await connection();
   return db.category.findMany({
     orderBy: { id: "asc" },
@@ -66,8 +67,8 @@ export async function getShelves(perShelf = 4, excludeIds: number[] = []) {
       slug: true,
       _count: { select: { products: { where: { isActive: true } } } },
       products: {
-        where: { isActive: true, id: { notIn: excludeIds } },
-        orderBy: [{ stock: "desc" }, { id: "asc" }],
+        where: { isActive: true },
+        orderBy: [{ isFeatured: "asc" }, { stock: "desc" }, { id: "asc" }],
         take: perShelf,
         select: productCard,
       },
