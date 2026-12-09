@@ -31,12 +31,16 @@ function Sachet({
       />
       <Link
         href={href}
-        className={`sachet-crimp motion-safe:hover:animate-sachet-sway motion-safe:focus-visible:animate-sachet-sway flex min-h-[4.5rem] w-[9.25rem] origin-top flex-col justify-center px-3 py-3 transition-[translate] duration-150 active:translate-y-0.5 ${colour}`}
+        className="motion-safe:hover:animate-sachet-sway motion-safe:focus-visible:animate-sachet-sway block origin-top transition-[translate] duration-150 active:translate-y-0.5"
       >
-        <span className="text-[0.8rem] leading-tight font-extrabold tracking-wide uppercase">
-          {label}
+        <span
+          className={`sachet-crimp flex min-h-[4.5rem] w-[9.25rem] flex-col justify-center px-3 py-3 ${colour}`}
+        >
+          <span className="text-[0.8rem] leading-tight font-extrabold tracking-wide uppercase">
+            {label}
+          </span>
+          <span className="tabular mt-0.5 text-xs font-semibold opacity-90">{detail}</span>
         </span>
-        <span className="tabular mt-0.5 text-xs font-semibold opacity-90">{detail}</span>
       </Link>
     </li>
   );

@@ -71,10 +71,10 @@ export function StoreWindow({ featured }: { featured: ProductCardData[] }) {
             <ul className="grid grid-cols-2 gap-y-5 px-2 pb-5 md:grid-cols-4 md:px-5 md:pb-6">
               {featured.map((product, i) => (
                 <li key={product.id}>
-                  <ProductCard product={product} priority={i < 2} />
+                  <ProductCard product={product} priority={i < 2} compact />
                 </li>
               ))}
-              <EmptyShelfSlots count={featured.length} />
+              <EmptyShelfSlots count={featured.length} compact />
             </ul>
           </div>
 

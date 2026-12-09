@@ -17,10 +17,13 @@ const IMAGE_SIZES = "(min-width: 1152px) 280px, (min-width: 768px) 25vw, 50vw";
 export function ProductCard({
   product,
   priority = false,
+  compact = false,
 }: {
   product: ProductCardData;
   /** Load the image immediately (only for goods visible on first paint). */
   priority?: boolean;
+  /** Shorter frame from md up (the store window), so the headline and button stay on screen. */
+  compact?: boolean;
 }) {
   const status = stockStatus(product.stock);
   const soldOut = status === "out";
@@ -34,7 +37,9 @@ export function ProductCard({
     >
       {/* the framed photo standing on its stretch of shelf board */}
       <ShelfStage>
-        <div className="bg-paper relative aspect-[5/4] overflow-hidden rounded-[2px] p-1 transition-[translate] duration-500 ease-(--ease-out-expo) group-hover:-translate-y-1 group-focus-visible:-translate-y-1">
+        <div
+          className={`bg-paper relative ${frameAspect(compact)} overflow-hidden rounded-[2px] p-1`}
+        >
           <div className="relative h-full w-full overflow-hidden">
             <Image
               src={product.imageUrl}
@@ -85,21 +90,35 @@ export function ProductCard({
   );
 }
 
+function frameAspect(compact: boolean) {
+  return compact ? "aspect-[5/4] md:aspect-[3/2]" : "aspect-[5/4]";
+}
+
 /** One stretch of shelf: goods stand on a wooden board. Empty stretches keep the board whole. */
-export function ShelfStage({ children }: { children?: React.ReactNode }) {
+export function ShelfStage({
+  children,
+  compact = false,
+}: {
+  children?: React.ReactNode;
+  compact?: boolean;
+}) {
   return (
     <div className="border-shelf -mx-px border-b-[10px] px-2.5 pt-3 sm:px-3">
-      {children ?? <div aria-hidden="true" className="aspect-[5/4]" />}
+      {children ?? <div aria-hidden="true" className={frameAspect(compact)} />}
     </div>
   );
 }
 
-/** Pads a short shelf with empty board so the shelf runs the full width (multiple of 4 cells). */
-export function EmptyShelfSlots({ count }: { count: number }) {
-  const missing = (4 - (count % 4)) % 4;
-  return Array.from({ length: missing }, (_, i) => (
-    <li key={`empty-${i}`} aria-hidden="true">
-      <ShelfStage />
+/**
+ * Pads a short shelf with empty board so the board runs the full width of the row. Phones show
+ * 2 columns and wider screens 4, so slots needed only for the 4-column row are hidden on phones.
+ */
+export function EmptyShelfSlots({ count, compact = false }: { count: number; compact?: boolean }) {
+  const forFour = (4 - (count % 4)) % 4;
+  const forTwo = (2 - (count % 2)) % 2;
+  return Array.from({ length: forFour }, (_, i) => (
+    <li key={`empty-${i}`} aria-hidden="true" className={i < forTwo ? undefined : "max-md:hidden"}>
+      <ShelfStage compact={compact} />
     </li>
   ));
 }

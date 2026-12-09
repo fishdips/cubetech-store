@@ -37,7 +37,7 @@ export function Signboard() {
               href="/cart"
               className="bg-grille text-paper hover:bg-wall-deep group flex min-h-11 items-center gap-2 rounded-md px-3.5 text-sm font-bold transition-[background-color,translate] duration-150 active:translate-y-px"
             >
-              <BasketIcon className="size-5 transition-transform duration-300 ease-(--ease-out-expo) group-hover:-rotate-6" />
+              <BasketIcon className="size-5" />
               <span>Cart</span>
             </Link>
           </nav>
