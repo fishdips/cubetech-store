@@ -23,7 +23,7 @@ export function StoreWindow({ featured }: { featured: ProductCardData[] }) {
           <div aria-hidden="true" className="grille-bars h-6 md:h-9" />
 
           {/* window ledge: first in reading order; above the goods on phones, below them from md up */}
-          <div className="bg-shelf painted text-grille px-5 py-5 md:order-last md:flex md:items-end md:justify-between md:gap-8 md:px-8 md:py-7">
+          <div className="bg-shelf painted text-grille px-5 pt-5 pb-9 md:order-last md:flex md:items-end md:justify-between md:gap-8 md:px-8 md:py-7">
             <div>
               <h1
                 id="window-heading"
@@ -46,8 +46,8 @@ export function StoreWindow({ featured }: { featured: ProductCardData[] }) {
           </div>
 
           {/* the shelf of featured goods, with a cardboard sign taped across its top edge */}
-          <div className="relative pt-9 md:pt-8">
-            <div className="absolute -top-3 right-3 z-10 max-w-[78%] md:-top-4 md:right-8 md:max-w-sm">
+          <div className="relative pt-10 md:pt-8">
+            <div className="absolute -top-5 right-3 z-10 max-w-[78%] md:-top-9 md:right-8 md:max-w-sm">
               {/* a true fact about the store, not an invented promo */}
               <Link
                 href="/products"
