@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { BasketIcon } from "@/components/icons";
+import { CartLink } from "@/components/shop/cart-link";
 
 /**
  * The store's hand-painted signboard: the site header. Marigold board, brick-red lettering,
@@ -33,13 +33,7 @@ export function Signboard() {
             >
               Shop all
             </Link>
-            <Link
-              href="/cart"
-              className="bg-grille text-paper hover:bg-wall-deep group flex min-h-11 items-center gap-2 rounded-md px-3.5 text-sm font-bold transition-[background-color,translate] duration-150 active:translate-y-px"
-            >
-              <BasketIcon className="size-5" />
-              <span>Cart</span>
-            </Link>
+            <CartLink />
           </nav>
         </div>
       </div>
