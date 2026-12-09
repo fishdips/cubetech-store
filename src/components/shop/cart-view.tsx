@@ -2,31 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
 
 import { ArrowRightIcon } from "@/components/icons";
 import { QuantityStepper } from "@/components/shop/quantity-stepper";
-import { type CartProduct, getCartProducts } from "@/app/(shop)/cart/actions";
-import { cartActions, useCart } from "@/lib/cart-store";
-import { type CartNotice, itemCount } from "@/lib/domain/cart";
+import { CartNotices as Notices, useLiveCart } from "@/components/shop/use-live-cart";
+import type { CartProduct } from "@/app/(shop)/cart/actions";
+import { cartActions } from "@/lib/cart-store";
+import { itemCount } from "@/lib/domain/cart";
 import { cartTotal, formatPrice, lineTotal } from "@/lib/domain/money";
 import { maxOrderable } from "@/lib/domain/quantity";
 
 const PRIMARY_BUTTON =
   "bg-grille text-sign hover:bg-wall-deep group inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 font-extrabold transition-[background-color,translate] duration-150 active:translate-y-px";
-
-function noticeText(notice: CartNotice): string {
-  switch (notice.kind) {
-    case "unavailable":
-      return `${notice.name ?? "An item"} is no longer sold, so we took it out of your cart.`;
-    case "sold-out":
-      return `${notice.name} just sold out, so we took it out of your cart.`;
-    case "reduced":
-      return `Only ${notice.quantity} of ${notice.name} can be ordered now, so we lowered the quantity.`;
-    case "price-changed":
-      return `${notice.name} now costs ${formatPrice(notice.toCents)} (was ${formatPrice(notice.fromCents)}).`;
-  }
-}
 
 /**
  * The cart: one row per product with a quantity picker, line total and Remove, then the order
@@ -34,39 +21,7 @@ function noticeText(notice: CartNotice): string {
  * and stock, and fixes (and explains) anything that changed since it was added.
  */
 export function CartView() {
-  const items = useCart();
-  const [products, setProducts] = useState<ReadonlyMap<number, CartProduct>>(new Map());
-  const [notices, setNotices] = useState<CartNotice[]>([]);
-  const [failed, setFailed] = useState(false);
-  // products already fetched, readable inside the effect without re-running it
-  const known = useRef(products);
-
-  const idsKey = items ? items.map((item) => item.productId).join(",") : null;
-
-  useEffect(() => {
-    if (!idsKey) return;
-    const ids = idsKey.split(",").map(Number);
-    if (ids.every((id) => known.current.has(id))) return;
-
-    let cancelled = false;
-    getCartProducts(ids)
-      .then((fresh) => {
-        if (cancelled) return;
-        const merged = new Map(known.current);
-        fresh.forEach((product) => merged.set(product.id, product));
-        known.current = merged;
-        setProducts(merged);
-        setFailed(false);
-        const changes = cartActions.reconcile(fresh);
-        if (changes.length > 0) setNotices((previous) => [...previous, ...changes]);
-      })
-      .catch(() => {
-        if (!cancelled) setFailed(true);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [idsKey]);
+  const { items, products, notices, ready, failed } = useLiveCart();
 
   if (items === null) return <CartSkeleton />;
 
@@ -92,7 +47,6 @@ export function CartView() {
     );
   }
 
-  const ready = items.every((item) => products.has(item.productId));
   const units = itemCount(items);
 
   return (
@@ -260,23 +214,6 @@ function CartRow({
         {limitNote && <p className="text-muted mt-1.5 text-xs">{limitNote}</p>}
       </div>
     </li>
-  );
-}
-
-function Notices({ notices }: { notices: CartNotice[] }) {
-  return (
-    <div role="status">
-      {notices.length > 0 && (
-        <div className="bg-paper text-ink border-paint mt-6 rounded-sm border-l-4 px-5 py-4">
-          <p className="font-bold">Your cart was updated</p>
-          <ul className="text-muted mt-1 list-disc space-y-1 pl-5 text-sm">
-            {notices.map((notice, i) => (
-              <li key={i}>{noticeText(notice)}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </div>
   );
 }
 
