@@ -1,0 +1,10 @@
+// Database schema. Tables are added in the next commit.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
