@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 
 import { ArrowRightIcon } from "@/components/icons";
@@ -16,15 +17,21 @@ import { cartTotal, formatPrice, lineTotal } from "@/lib/domain/money";
  */
 export function CheckoutView() {
   const { items, products, notices, ready, failed } = useLiveCart();
-  const [placed, setPlaced] = useState<{ orderNumber: string } | null>(null);
+  const router = useRouter();
+  const [placed, setPlaced] = useState<PlacedOrder | null>(null);
 
-  const onPlaced = useCallback((order: { orderNumber: string }) => {
-    setPlaced(order);
-    // Only a placed order empties the cart; any other outcome leaves it as it was.
-    cartActions.clear();
-  }, []);
+  const onPlaced = useCallback(
+    (order: PlacedOrder) => {
+      setPlaced(order);
+      // Only a placed order empties the cart; any other outcome leaves it as it was.
+      cartActions.clear();
+      // replace, not push: Back from the confirmation goes to the cart, not to an emptied checkout.
+      router.replace(orderHref(order));
+    },
+    [router],
+  );
 
-  if (placed) return <OrderPlaced orderNumber={placed.orderNumber} />;
+  if (placed) return <OpeningReceipt order={placed} />;
 
   if (items === null) {
     return (
@@ -132,8 +139,15 @@ export function CheckoutView() {
   );
 }
 
-/** Shown once the order is saved. Batch 3.2 replaces this with a confirmation page. */
-function OrderPlaced({ orderNumber }: { orderNumber: string }) {
+type PlacedOrder = { orderNumber: string; publicToken: string };
+
+const orderHref = (order: PlacedOrder) => `/orders/${order.publicToken}`;
+
+/**
+ * Shown for the moment between saving the order and the confirmation page loading. It also
+ * carries the order number and a plain link, in case the page takes a while to open.
+ */
+function OpeningReceipt({ order }: { order: PlacedOrder }) {
   return (
     <div
       role="status"
@@ -147,14 +161,15 @@ function OrderPlaced({ orderNumber }: { orderNumber: string }) {
       <h2 className="font-sign text-grille mt-2 text-2xl">Salamat, suki!</h2>
       <p className="mx-auto mt-3 max-w-[42ch] leading-relaxed">
         Your order number is{" "}
-        <strong className="tabular text-paint font-extrabold">{orderNumber}</strong>. Keep it for
-        any questions about your order.
+        <strong className="tabular text-paint font-extrabold">{order.orderNumber}</strong>. Opening
+        your receipt…
       </p>
       <Link
-        href="/products"
+        href={orderHref(order)}
+        replace
         className="bg-grille text-sign hover:bg-wall-deep mt-7 inline-flex min-h-12 items-center rounded-md px-5 font-extrabold transition-[background-color,translate] duration-150 active:translate-y-px"
       >
-        Keep shopping
+        See your order
       </Link>
     </div>
   );
