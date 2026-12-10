@@ -6,10 +6,13 @@
 // earlier, the update matches no row and this order is refused instead of overselling.
 import "server-only";
 
+import { connection } from "next/server";
+import { cache } from "react";
+
 import { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { type OrderProblem, priceOrder } from "@/lib/domain/order";
-import { generateOrderNumber, generatePublicToken } from "@/lib/domain/order-number";
+import { generateOrderNumber, generatePublicToken, isPublicToken } from "@/lib/domain/order-number";
 import type { CheckoutInput } from "@/lib/domain/validation";
 
 class OrderRefused extends Error {
@@ -103,3 +106,36 @@ export async function placeOrder(input: CheckoutInput): Promise<PlaceOrderResult
   }
   throw new Error("unreachable");
 }
+
+/**
+ * The order behind a confirmation link, or null. The token is checked for shape first, so junk
+ * from the URL never reaches the database. Only what the confirmation page shows is selected:
+ * the email and phone stay out, because anyone holding the link (a forwarded message, a
+ * screenshot) would see them.
+ */
+export const getOrderByToken = cache(async (token: string) => {
+  await connection();
+  if (!isPublicToken(token)) return null;
+  return db.order.findUnique({
+    where: { publicToken: token },
+    select: {
+      orderNumber: true,
+      customerName: true,
+      deliveryAddress: true,
+      paymentMethod: true,
+      status: true,
+      totalCents: true,
+      createdAt: true,
+      items: {
+        orderBy: { id: "asc" },
+        select: {
+          productId: true,
+          productName: true,
+          unitPriceCents: true,
+          quantity: true,
+          lineTotalCents: true,
+        },
+      },
+    },
+  });
+});
