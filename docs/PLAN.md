@@ -45,7 +45,7 @@ deploys to production on Vercel; every pull request gets a preview URL.
 | ----- | --------------------------------------------------------------------------------------------------- | ------ |
 | 3.1   | `placeOrder`: server validation, recheck price/stock, one transaction, rate limit + honeypot        | ✅     |
 | 3.2   | Confirmation page (unguessable link), cart cleared only on success                                  | ✅     |
-| 3.3   | Admin login with Supabase Auth, `proxy.ts` guard, auth check inside every admin action, login limit |        |
+| 3.3   | Admin login with Supabase Auth, `proxy.ts` guard, auth check inside every admin action, login limit | ✅     |
 | 3.4   | Admin orders: list, details, status transitions, cancel with exactly-once stock restore             |        |
 
 ## Sprint 4 · Day 4 · Admin management + QA + delivery
