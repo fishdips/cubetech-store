@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 
 import { requireAdmin } from "@/lib/auth";
@@ -9,7 +10,13 @@ async function Welcome() {
   return (
     <>
       <h1 className="text-2xl font-extrabold">Dashboard</h1>
-      <p className="text-muted mt-2">You&apos;re signed in. Orders and products arrive next.</p>
+      <p className="text-muted mt-2">
+        Summary cards arrive in a later batch. For now, manage{" "}
+        <Link href="/admin/orders" className="text-grille font-bold underline underline-offset-2">
+          orders
+        </Link>
+        .
+      </p>
     </>
   );
 }
