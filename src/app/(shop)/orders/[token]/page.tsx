@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { ArrowRightIcon } from "@/components/icons";
+import { formatDateTimeLong } from "@/lib/domain/dates";
 import { formatPrice } from "@/lib/domain/money";
 import { firstName, nextSteps, statusNote } from "@/lib/domain/order-receipt";
 import { isFinal, STATUS_LABELS } from "@/lib/domain/order-status";
@@ -18,12 +19,6 @@ export const metadata: Metadata = {
   title: "Your order",
   robots: { index: false, follow: false },
 };
-
-const placedAt = new Intl.DateTimeFormat("en-PH", {
-  dateStyle: "long",
-  timeStyle: "short",
-  timeZone: "Asia/Manila",
-});
 
 async function OrderReceipt({ params }: { params: Props["params"] }) {
   const order = await getOrderByToken((await params).token);
@@ -61,7 +56,7 @@ async function OrderReceipt({ params }: { params: Props["params"] }) {
           {order.orderNumber}
         </p>
         <p className="text-muted mt-1 text-sm">
-          Placed {placedAt.format(order.createdAt)}. Keep this number for any questions.
+          Placed {formatDateTimeLong(order.createdAt)}. Keep this number for any questions.
         </p>
       </div>
 
