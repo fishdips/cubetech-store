@@ -88,16 +88,31 @@ async function OrderReceipt({ params }: { params: Props["params"] }) {
             <dt className="text-muted">Payment</dt>
             <dd className="font-bold">{PAYMENT_METHOD_LABELS[order.paymentMethod]}</dd>
           </div>
-          <div className="flex justify-between gap-4">
-            <dt className="text-muted shrink-0">Deliver to</dt>
-            <dd className="text-right font-bold break-words">{order.deliveryAddress}</dd>
-          </div>
           <div className="flex items-baseline justify-between gap-4 pt-1">
             <dt className="font-bold">Total</dt>
             <dd className="tabular text-paint text-2xl font-extrabold">
               {formatPrice(order.totalCents)}
             </dd>
           </div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="customer-heading" className="mt-8">
+        <h2 id="customer-heading" className="font-sign text-grille text-lg">
+          Your details
+        </h2>
+        <dl className="divide-grille/10 mt-3 divide-y text-sm">
+          {[
+            ["Name", order.customerName],
+            ["Email", order.customerEmail],
+            ["Contact number", order.customerPhone],
+            ["Deliver to", order.deliveryAddress],
+          ].map(([label, value]) => (
+            <div key={label} className="flex justify-between gap-4 py-2">
+              <dt className="text-muted shrink-0">{label}</dt>
+              <dd className="min-w-0 text-right font-bold break-words">{value}</dd>
+            </div>
+          ))}
         </dl>
       </section>
 
@@ -127,7 +142,7 @@ async function OrderReceipt({ params }: { params: Props["params"] }) {
 
       <p className="bg-sign/25 mt-8 rounded-sm px-4 py-3 text-sm leading-relaxed">
         <strong>Bookmark this page.</strong> Its link is the only way to see this order without an
-        account, so keep it private.
+        account. It shows your contact details, so keep it private.
       </p>
 
       <div className="mt-7 text-center">

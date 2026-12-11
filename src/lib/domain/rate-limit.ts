@@ -4,6 +4,13 @@
 export const RATE_LIMITS = {
   /** placing orders: generous for a real shopper, useless for a spam script */
   checkout: { limit: 5, windowMs: 15 * 60_000 },
+  /** admin sign-in attempts from one visitor: enough for typos, far too few to guess a password */
+  login: { limit: 5, windowMs: 15 * 60_000 },
+  /**
+   * sign-in attempts for one email from anywhere, so guessing spread over many IPs is slow too.
+   * The trade-off: someone could lock the admin out for 15 minutes on purpose.
+   */
+  loginAccount: { limit: 10, windowMs: 15 * 60_000 },
 } as const;
 
 export type RateLimitBucket = keyof typeof RATE_LIMITS;

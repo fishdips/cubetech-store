@@ -109,9 +109,8 @@ export async function placeOrder(input: CheckoutInput): Promise<PlaceOrderResult
 
 /**
  * The order behind a confirmation link, or null. The token is checked for shape first, so junk
- * from the URL never reaches the database. Only what the confirmation page shows is selected:
- * the email and phone stay out, because anyone holding the link (a forwarded message, a
- * screenshot) would see them.
+ * from the URL never reaches the database. Only what the confirmation page shows is selected
+ * (the assessment asks for the customer's details there, so the customer can check them).
  */
 export const getOrderByToken = cache(async (token: string) => {
   await connection();
@@ -121,6 +120,8 @@ export const getOrderByToken = cache(async (token: string) => {
     select: {
       orderNumber: true,
       customerName: true,
+      customerEmail: true,
+      customerPhone: true,
       deliveryAddress: true,
       paymentMethod: true,
       status: true,

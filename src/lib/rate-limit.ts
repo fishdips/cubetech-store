@@ -10,26 +10,27 @@ import { RATE_LIMITS, type RateLimitBucket, retryAfterSeconds } from "@/lib/doma
 
 const KEEP_HITS_MS = 24 * 60 * 60_000;
 
-function hashVisitor(ip: string): string {
+function hashVisitor(key: string): string {
   const salt = process.env.RATE_LIMIT_SALT;
   if (!salt || salt.length < 16) {
     throw new Error("RATE_LIMIT_SALT is not set (or too short). See .env.example.");
   }
-  return createHash("sha256").update(`${salt}:${ip}`).digest("hex");
+  return createHash("sha256").update(`${salt}:${key}`).digest("hex");
 }
 
 export type RateLimitResult = { ok: true } | { ok: false; retryAfterSeconds: number };
 
 /**
- * Records one attempt for this visitor, unless they already used up the limit in the current
+ * Records one attempt for this key (usually the visitor's IP; for sign-ins also the email),
+ * unless they already used up the limit in the current
  * window, in which case nothing is recorded and they are told how long to wait.
  */
 export async function consumeRateLimit(
   bucket: RateLimitBucket,
-  ip: string,
+  key: string,
 ): Promise<RateLimitResult> {
   const { limit, windowMs } = RATE_LIMITS[bucket];
-  const keyHash = hashVisitor(ip);
+  const keyHash = hashVisitor(key);
   const now = new Date();
 
   const recent = await db.rateLimitHit.findMany({
