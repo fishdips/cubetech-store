@@ -10,7 +10,8 @@ Innovations web development intern assessment.
 
 ## Status
 
-Work in progress. See [docs/PLAN.md](docs/PLAN.md) for the sprint plan and progress.
+Work in progress: the customer website (browse, cart, checkout, confirmation) and admin sign-in
+are done; admin orders, products, categories and the dashboard are next.
 
 ## Technologies
 
@@ -23,7 +24,52 @@ Backend database: Supabase Postgres, accessed only from the Next.js server throu
 cart is kept in the browser's localStorage for display, and the server re-checks every price and
 stock level when an order is placed.
 
-**Data model** (diagram: [docs/architecture.drawio](docs/architecture.drawio)):
+**Data model:**
+
+```mermaid
+erDiagram
+    categories ||--o{ products : "has (delete blocked while in use)"
+    products ||--o{ order_items : "appears in (delete blocked)"
+    orders ||--|{ order_items : "contains (deleted with order)"
+
+    categories {
+        int id PK
+        string name "unique ignoring case"
+        string slug UK
+    }
+    products {
+        int id PK
+        int category_id FK
+        string name
+        string slug UK
+        int price_cents "greater than 0"
+        int stock "0 or more"
+        bool is_active
+        bool is_featured
+    }
+    orders {
+        int id PK
+        string order_number UK "shown to customer and admin"
+        string public_token UK "random, used in the confirmation link"
+        string customer_name
+        string customer_email "lower-cased"
+        string customer_phone
+        string delivery_address
+        enum payment_method
+        enum status
+        int total_cents
+        datetime stock_restored_at "set once on cancel"
+    }
+    order_items {
+        int id PK
+        int order_id FK
+        int product_id FK
+        string product_name "snapshot at checkout"
+        int unit_price_cents "snapshot at checkout"
+        int quantity
+        int line_total_cents
+    }
+```
 
 | Table         | Purpose                                                                          |
 | ------------- | -------------------------------------------------------------------------------- |
@@ -31,6 +77,9 @@ stock level when an order is placed.
 | `products`    | Catalogue; price in centavos, stock, active flag; belongs to one category        |
 | `orders`      | One row per checkout: customer details, payment method, status, total            |
 | `order_items` | Lines of an order with a snapshot of the product name and unit price at checkout |
+
+A fifth table, `rate_limit_hits`, counts checkout and sign-in attempts (visitors stored only as
+salted hashes) and is not shown in the diagram.
 
 There is no customers table: the customer list is derived from orders, grouped by email.
 
@@ -86,21 +135,35 @@ locally and in Vercel's project settings.
 
 ## Routes
 
-| Customer | Admin    |
-| -------- | -------- |
-| `/`      | `/admin` |
+| Customer                                   | Admin                               |
+| ------------------------------------------ | ----------------------------------- |
+| `/` home                                   | `/admin/login` sign in              |
+| `/products` listing (search, filter, sort) | `/admin` dashboard (sign-in needed) |
+| `/products/[slug]` product details         |                                     |
+| `/cart` cart                               |                                     |
+| `/checkout` checkout                       |                                     |
+| `/orders/[token]` order confirmation       |                                     |
+| `/credits` photo credits                   |                                     |
 
-_Full route list: filled in as pages are built._
+_Admin orders, products, categories and customers: added in Sprint 4._
 
 ## Demo credentials
 
-The admin login is a demo account. Credentials are **not** published in this public repository;
-they are provided to the reviewer in the submission email.
+Admin sign-in at [`/admin/login`](https://cubetech-store.vercel.app/admin/login):
+
+| Email                 | Password        |
+| --------------------- | --------------- |
+| `admin@kapekanto.com` | `kapekanto1234` |
+
+This is a **demo-only account** for the fictional store: the password is not used anywhere else,
+and all data is fictional. Sign-in is real (Supabase Auth): admin pages and actions check the
+session on the server, and only accounts with the admin role can enter. Because the credentials
+are public, anyone can edit the demo data; `npm run db:reset` restores it.
 
 ## System flow and data model
 
-See [docs/architecture.drawio](docs/architecture.drawio) (open it at app.diagrams.net). _Written
-summary: added in Batch 4.4._
+The data model is in [Storage approach](#storage-approach). _Written system-flow summary: added
+in Batch 4.4._
 
 ## Security notes
 
