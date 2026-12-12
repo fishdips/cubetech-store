@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const LINKS = [
   { href: "/admin", label: "Dashboard", exact: true },
   { href: "/admin/orders", label: "Orders", exact: false },
+  { href: "/admin/products", label: "Products", exact: false },
 ] as const;
 
 /** The admin's sections; the current one is marked for screen readers too (aria-current). */

@@ -125,8 +125,8 @@ export const getProductBySlug = cache(async (slug: string) => {
   });
 });
 
-/** Other active products from the same category, for "More from this shelf". */
-export async function getRelatedProducts(categoryId: number, excludeProductId: number, limit = 4) {
+/** Up to three other active products from the same category (assessment section 7). */
+export async function getRelatedProducts(categoryId: number, excludeProductId: number, limit = 3) {
   await connection();
   return db.product.findMany({
     where: { isActive: true, categoryId, id: { not: excludeProductId } },

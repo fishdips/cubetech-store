@@ -72,8 +72,17 @@ export type ProxyDecision = { action: "continue" } | { action: "redirect"; to: s
 /**
  * What the proxy does with an admin URL. This is the first, fast check that keeps signed-out
  * visitors off admin pages; every admin page and action checks again on the server.
+ *
+ * Server action requests pass through even when signed out: the browser can't read a redirect
+ * from here as an action's answer and would show an error. The action's own requireAdmin()
+ * refuses the change and sends the visitor to the login page properly.
  */
-export function adminProxyDecision(pathname: string, isAdmin: boolean): ProxyDecision {
+export function adminProxyDecision(
+  pathname: string,
+  isAdmin: boolean,
+  isServerAction = false,
+): ProxyDecision {
+  if (isServerAction) return { action: "continue" };
   const onLogin = pathname === LOGIN_PATH;
   if (isAdmin) return onLogin ? { action: "redirect", to: ADMIN_HOME } : { action: "continue" };
   if (onLogin) return { action: "continue" };
