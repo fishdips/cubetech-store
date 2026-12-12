@@ -35,6 +35,15 @@ const FIELD =
 
 type Errors = Partial<Record<string, string>>;
 
+/** submitCheckout, but a lost connection becomes a message instead of crashing the page. */
+async function submitOrder(previous: CheckoutState, data: FormData): Promise<CheckoutState> {
+  try {
+    return await submitCheckout(previous, data);
+  } catch {
+    return { status: "unreachable" };
+  }
+}
+
 /**
  * The checkout form. Each field is checked when the shopper leaves it (and re-checked as they fix
  * it); submitting checks them all, lists the problems and moves focus to the first one. The
@@ -50,7 +59,7 @@ export function CheckoutForm({
   /** called once when the order is saved; the page then shows the confirmation */
   onPlaced: (order: { orderNumber: string; publicToken: string }) => void;
 }) {
-  const [state, formAction, pending] = useActionState<CheckoutState, FormData>(submitCheckout, {
+  const [state, formAction, pending] = useActionState<CheckoutState, FormData>(submitOrder, {
     status: "idle",
   });
   const [values, setValues] = useState<CheckoutValues>(EMPTY_CHECKOUT_VALUES);
@@ -332,6 +341,15 @@ export function CheckoutForm({
           className="border-paint bg-paint/5 mt-6 rounded-sm border-l-4 px-4 py-3 text-sm font-bold"
         >
           You&apos;ve placed several orders in a short time. Please try again in {state.wait}.
+        </p>
+      )}
+      {state.status === "unreachable" && (
+        <p
+          role="alert"
+          className="border-paint bg-paint/5 mt-6 rounded-sm border-l-4 px-4 py-3 text-sm font-bold"
+        >
+          The connection dropped before the store could answer, so we can&apos;t confirm your order.
+          Your cart and details are still here. Check your connection, then try again.
         </p>
       )}
       {state.status === "failed" && (
