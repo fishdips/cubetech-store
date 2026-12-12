@@ -19,6 +19,8 @@ export type CheckoutState =
   | { status: "changed"; problems: string[] }
   | { status: "limited"; wait: string }
   | { status: "failed" }
+  /** set by the form itself: the connection dropped, so no answer came back */
+  | { status: "unreachable" }
   | { status: "placed"; orderNumber: string; publicToken: string };
 
 const FORM_KEYS = [...CHECKOUT_FIELDS, "website", "items"] as const;

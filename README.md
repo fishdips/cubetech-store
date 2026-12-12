@@ -10,8 +10,23 @@ Innovations web development intern assessment.
 
 ## Status
 
-The customer website and the admin dashboard are complete. Remaining: the acceptance test log,
-screenshots and the final write-up.
+The customer website and the admin dashboard are complete. All ten acceptance
+checks pass (see [Test log](#test-log)). Remaining: screenshots and the final write-up.
+
+## Where to look
+
+| Path                      | What's there                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------ |
+| `src/app/(shop)`          | Customer pages: home, products, cart, checkout, order confirmation             |
+| `src/app/admin`           | Admin pages and their server actions                                           |
+| `src/lib/domain`          | Business rules without database or UI (money, cart, stock, status), with tests |
+| `src/lib/orders.ts`       | Placing an order: price and stock recheck in one transaction                   |
+| `src/lib/admin-orders.ts` | Status changes and the exactly-once stock restore                              |
+| `src/components`          | Interface components for the store and the admin                               |
+| `prisma`                  | Database schema, migrations and sample data                                    |
+
+The other files in the root folder are settings for the tools (Next.js, TypeScript, Prisma,
+ESLint, Vitest, Vercel), which expect them there.
 
 ## Technologies
 
@@ -175,7 +190,27 @@ Automated tests (Vitest) cover the business rules in `src/lib/domain`: money cal
 (including the PHP 325.50 example), every order status transition, order numbers and tokens,
 and all checkout/admin validation rules. Run them with `npm test`.
 
-_Manual acceptance test log: added in Batch 4.3._
+**Acceptance checks**, run on 12 December 2026 against a production build (`npm run build`,
+`npm start`) and the project's Supabase database. They were driven by a script in Chromium, plus
+direct calls to the server functions for requests a normal browser wouldn't send.
+
+| ID  | Result | Notes                                                                                                                                                                                                                                                                                  |
+| --- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01  | Pass   | Search "KANTO" + Mugs & Merch + each price sort gives the right products in the right order. No-match message shown. Unknown product gives the 404 page; an inactive product says it's no longer available and has no add button.                                                      |
+| 02  | Pass   | Adding the same product twice makes one line with quantity 2. After a refresh, 2 × PHP 120.00 + 1 × PHP 85.50 = PHP 325.50.                                                                                                                                                            |
+| 03  | Pass   | An empty cart shows no checkout form. Blank and invalid fields are listed and nothing is sent. Quantities 0, negative, 1.5 and over the limit of 10 are refused by the server too.                                                                                                     |
+| 04  | Pass   | Out-of-stock and inactive products can't be ordered, in the browser or directly on the server. A price, stock or active change made while the checkout page was open was detected and no order was saved. With 6 left, three simultaneous orders of 3 gave two orders and one refusal. |
+| 05  | Pass   | Confirmation shown, order listed in admin, stock 30 → 28, cart emptied. With the connection cut, the cart and typed details stayed and a message explained why.                                                                                                                        |
+| 06  | Pass   | Edited and new products, and new categories, appeared in the store. A product with orders and a category with products could not be deleted.                                                                                                                                           |
+| 07  | Pass   | Each valid step saved; skipping ahead, going back and cancelling after Preparing were refused. Cancelling restored stock once; after a refresh there was no button, and a repeated cancel was refused with stock unchanged.                                                            |
+| 08  | Pass   | Total Sales counted only Completed orders. Two orders with one email counted as one customer.                                                                                                                                                                                          |
+| 09  | Pass   | After renaming and repricing a product, the old order kept its original name and price. Orders, products and stock are stored in Postgres.                                                                                                                                             |
+| 10  | Pass   | 16 customer and admin pages at 375 px and 1280 px: no horizontal scrolling, clipped controls or console errors (apart from the expected 404 on an unknown URL).                                                                                                                        |
+
+**Not tested:** Safari, Firefox and physical phones (375 px was emulated in Chromium).
+
+Found and fixed during this round: losing the connection at checkout now shows a message, and pages
+that can't load show a "Try again" page.
 
 ## Known issues and unfinished work
 
