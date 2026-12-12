@@ -13,7 +13,7 @@ export async function AdminBar() {
         <Link href="/admin" className="font-extrabold">
           Kapé Kanto <span className="text-muted font-bold">Admin</span>
         </Link>
-        <div className="max-sm:order-last max-sm:w-full sm:mr-auto sm:ml-4">
+        <div className="max-lg:order-last max-lg:w-full lg:mr-auto lg:ml-4">
           <AdminNav />
         </div>
         <div className="flex min-w-0 items-center gap-3 text-sm">

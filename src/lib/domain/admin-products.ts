@@ -17,7 +17,7 @@ export function productStatus(product: { isActive: boolean; stock: number }): Pr
   return product.stock > 0 ? "active" : "out-of-stock";
 }
 
-/** Messages after an action that ends on the list. Only these can be shown, never URL text. */
+/** Messages after an action that ends on the list (see notices.ts). */
 export const PRODUCT_NOTICES = {
   created: "Product added.",
   updated: "Changes saved.",
@@ -42,14 +42,7 @@ export function parseAdminProductParams(params: RawParams): AdminProductFilters 
   return { q, category, status: PRODUCT_STATUSES.find((known) => known === status) ?? null };
 }
 
-export function parseProductNotice(params: RawParams): string | null {
-  const notice = first(params.notice);
-  return notice && Object.hasOwn(PRODUCT_NOTICES, notice)
-    ? PRODUCT_NOTICES[notice as ProductNotice]
-    : null;
-}
-
 /** "15" -> 15; anything that isn't a plain positive id -> null. */
-export function parseProductId(value: unknown): number | null {
+export function parseId(value: unknown): number | null {
   return typeof value === "string" && /^[1-9]\d{0,8}$/.test(value) ? Number(value) : null;
 }

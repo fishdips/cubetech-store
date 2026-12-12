@@ -12,7 +12,7 @@ import {
   updateProduct,
 } from "@/lib/admin-products";
 import { requireAdmin } from "@/lib/auth";
-import { parseProductId, type ProductNotice } from "@/lib/domain/admin-products";
+import { parseId, type ProductNotice } from "@/lib/domain/admin-products";
 import { fieldErrors, productInputSchema } from "@/lib/domain/validation";
 
 export type ProductFormState =
@@ -63,7 +63,7 @@ export async function saveProduct(
   try {
     let result;
     if (editing) {
-      const id = parseProductId(formData.get("id"));
+      const id = parseId(formData.get("id"));
       const seenStock = Number(formData.get("seenStock") || NaN);
       if (id === null || !Number.isSafeInteger(seenStock)) {
         return { status: "error", message: SAVE_FAILED };
@@ -98,7 +98,7 @@ export async function removeProduct(
   formData: FormData,
 ): Promise<DeleteState> {
   await requireAdmin();
-  const id = parseProductId(formData.get("id"));
+  const id = parseId(formData.get("id"));
   if (id === null) return { status: "error", message: GONE };
 
   const deactivate = formData.get("intent") === "deactivate";

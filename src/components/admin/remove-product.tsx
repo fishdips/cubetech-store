@@ -1,9 +1,10 @@
 "use client";
 
-import { startTransition, useActionState, useId, useRef } from "react";
+import { startTransition, useActionState, useId } from "react";
 
 import { type DeleteState, removeProduct } from "@/app/admin/(console)/products/actions";
 import { DANGER_BUTTON, ERROR_NOTE, SECONDARY_BUTTON } from "@/components/admin/styles";
+import { useDialog } from "@/components/admin/use-dialog";
 
 /**
  * Delete button with a confirmation dialog. If the product is part of an order the server
@@ -22,7 +23,7 @@ export function RemoveProduct({
   const [state, dispatch, pending] = useActionState<DeleteState, FormData>(removeProduct, {
     status: "idle",
   });
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const dialogRef = useDialog();
   const titleId = useId();
   const inUse = state.status === "in-use";
 
