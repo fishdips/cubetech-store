@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  parseAdminProductParams,
-  parseProductId,
-  parseProductNotice,
-  productStatus,
-} from "@/lib/domain/admin-products";
+import { parseAdminProductParams, parseId, productStatus } from "@/lib/domain/admin-products";
 
 describe("productStatus", () => {
   it.each([
@@ -38,21 +33,12 @@ describe("parseAdminProductParams", () => {
   });
 });
 
-describe("parseProductNotice", () => {
-  it("shows known notices only", () => {
-    expect(parseProductNotice({ notice: "created" })).toBe("Product added.");
-    expect(parseProductNotice({ notice: "You have been hacked" })).toBeNull();
-    expect(parseProductNotice({ notice: "toString" })).toBeNull();
-    expect(parseProductNotice({})).toBeNull();
-  });
-});
-
-describe("parseProductId", () => {
+describe("parseId", () => {
   it("accepts plain positive ids", () => {
-    expect(parseProductId("15")).toBe(15);
+    expect(parseId("15")).toBe(15);
   });
 
   it.each(["0", "-1", "1.5", "1e3", "abc", "", "99999999999", 15, null])("refuses %j", (value) => {
-    expect(parseProductId(value)).toBeNull();
+    expect(parseId(value)).toBeNull();
   });
 });

@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { ProductForm } from "@/components/admin/product-form";
 import { getAdminProduct, listCategoryOptions } from "@/lib/admin-products";
 import { requireAdmin } from "@/lib/auth";
-import { parseProductId } from "@/lib/domain/admin-products";
+import { parseId } from "@/lib/domain/admin-products";
 
 export const metadata: Metadata = { title: "Edit product" };
 
@@ -14,7 +14,7 @@ type Props = PageProps<"/admin/products/[id]">;
 
 async function EditProduct({ params }: { params: Props["params"] }) {
   await requireAdmin();
-  const id = parseProductId((await params).id);
+  const id = parseId((await params).id);
   const product = id === null ? null : await getAdminProduct(id);
   if (!product) notFound();
 

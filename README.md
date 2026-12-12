@@ -10,8 +10,8 @@ Innovations web development intern assessment.
 
 ## Status
 
-Work in progress: the customer website, admin sign-in, orders and products are done; categories,
-the dashboard figures and the customer list are next.
+The customer website and the admin dashboard are complete. Remaining: the acceptance test log,
+screenshots and the final write-up.
 
 ## Technologies
 
@@ -144,8 +144,8 @@ locally and in Vercel's project settings.
 | `/checkout` checkout                       | `/admin/products` products (search, filter, delete) |
 | `/orders/[token]` order confirmation       | `/admin/products/new` add product                   |
 | `/credits` photo credits                   | `/admin/products/[id]` edit product                 |
-
-_Admin categories and customers: added in Batch 4.2._
+|                                            | `/admin/categories` categories                      |
+|                                            | `/admin/customers` customer list                    |
 
 ## Demo credentials
 

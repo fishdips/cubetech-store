@@ -13,13 +13,14 @@ import { requireAdmin } from "@/lib/auth";
 import {
   type AdminProductFilters,
   parseAdminProductParams,
-  parseProductNotice,
+  PRODUCT_NOTICES,
   PRODUCT_STATUS_LABELS,
   PRODUCT_STATUSES,
   productStatus,
 } from "@/lib/domain/admin-products";
 import { MAX_SEARCH_LENGTH } from "@/lib/domain/listing";
 import { formatPrice } from "@/lib/domain/money";
+import { readNotice } from "@/lib/domain/notices";
 
 export const metadata: Metadata = { title: "Products" };
 
@@ -159,7 +160,7 @@ async function ProductList({ searchParams }: { searchParams: Props["searchParams
   await requireAdmin();
   const params = await searchParams;
   const filters = parseAdminProductParams(params);
-  const notice = parseProductNotice(params);
+  const notice = readNotice(PRODUCT_NOTICES, params);
   const [products, categories] = await Promise.all([
     listAdminProducts(filters),
     listCategoryOptions(),
