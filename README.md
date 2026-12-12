@@ -10,8 +10,8 @@ Innovations web development intern assessment.
 
 ## Status
 
-Work in progress: the customer website (browse, cart, checkout, confirmation) and admin sign-in
-are done; admin orders, products, categories and the dashboard are next.
+Work in progress: the customer website, admin sign-in, orders and products are done; categories,
+the dashboard figures and the customer list are next.
 
 ## Technologies
 
@@ -135,17 +135,17 @@ locally and in Vercel's project settings.
 
 ## Routes
 
-| Customer                                   | Admin                               |
-| ------------------------------------------ | ----------------------------------- |
-| `/` home                                   | `/admin/login` sign in              |
-| `/products` listing (search, filter, sort) | `/admin` dashboard (sign-in needed) |
-| `/products/[slug]` product details         |                                     |
-| `/cart` cart                               |                                     |
-| `/checkout` checkout                       |                                     |
-| `/orders/[token]` order confirmation       |                                     |
-| `/credits` photo credits                   |                                     |
+| Customer                                   | Admin (sign-in needed)                              |
+| ------------------------------------------ | --------------------------------------------------- |
+| `/` home                                   | `/admin/login` sign in                              |
+| `/products` listing (search, filter, sort) | `/admin` dashboard                                  |
+| `/products/[slug]` product details         | `/admin/orders` orders                              |
+| `/cart` cart                               | `/admin/orders/[orderNumber]` order details, status |
+| `/checkout` checkout                       | `/admin/products` products (search, filter, delete) |
+| `/orders/[token]` order confirmation       | `/admin/products/new` add product                   |
+| `/credits` photo credits                   | `/admin/products/[id]` edit product                 |
 
-_Admin orders, products, categories and customers: added in Sprint 4._
+_Admin categories and customers: added in Batch 4.2._
 
 ## Demo credentials
 

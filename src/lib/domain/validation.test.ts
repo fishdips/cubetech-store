@@ -7,7 +7,6 @@ import {
   categoryNameKey,
   checkoutCustomerSchema,
   fieldErrors,
-  isAllowedImageUrl,
   normalizeEmail,
   productInputSchema,
 } from "./validation";
@@ -137,7 +136,7 @@ describe("admin product form", () => {
   const validProduct = {
     name: "French Press 600ml",
     description: "Glass and steel.",
-    imageUrl: "/images/products/french-press-600ml.svg",
+    imageUrl: "/images/products/french-press-600ml.webp",
     categoryId: "2",
     priceCents: "890.00",
     stock: "10",
@@ -153,7 +152,7 @@ describe("admin product form", () => {
     expect(productInputSchema.parse(validProduct)).toEqual({
       name: "French Press 600ml",
       description: "Glass and steel.",
-      imageUrl: "/images/products/french-press-600ml.svg",
+      imageUrl: "/images/products/french-press-600ml.webp",
       categoryId: 2,
       priceCents: 89000,
       stock: 10,
@@ -179,30 +178,16 @@ describe("admin product form", () => {
     expect(productError("description", value)).toBeDefined();
   });
 
+  test.each(["", "/images/products/missing.webp", "https://evil.example/a.png"])(
+    "image: only bundled images are accepted (%j)",
+    (value) => {
+      expect(productError("imageUrl", value)).toBe("Please choose an image.");
+    },
+  );
+
   test("unticked checkbox means inactive", () => {
     const unticked = { ...validProduct, isActive: undefined };
     expect(productInputSchema.parse(unticked).isActive).toBe(false);
-  });
-});
-
-describe("image URL allowlist", () => {
-  test.each([
-    "/images/products/kanto-enamel-mug.svg",
-    "https://ysnwolwtpndolipddpmg.supabase.co/storage/v1/object/public/products/mug.webp",
-  ])("allows %s", (url) => {
-    expect(isAllowedImageUrl(url)).toBe(true);
-  });
-
-  test.each([
-    "http://ysnwolwtpndolipddpmg.supabase.co/storage/v1/object/public/a.png", // not https
-    "https://evil.example/image.png",
-    "https://supabase.co.evil.example/storage/v1/object/public/a.png",
-    "https://abc.supabase.co/rest/v1/products", // not a storage file
-    "/images/../../etc/passwd",
-    "javascript:alert(1)",
-    "//evil.example/a.png",
-  ])("refuses %s", (url) => {
-    expect(isAllowedImageUrl(url)).toBe(false);
   });
 });
 

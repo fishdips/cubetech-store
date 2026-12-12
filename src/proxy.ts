@@ -31,7 +31,8 @@ export async function proxy(request: NextRequest) {
 
   const { data } = await supabase.auth.getClaims();
   const isAdmin = isAdminMetadata(data?.claims.app_metadata);
-  const decision = adminProxyDecision(request.nextUrl.pathname, isAdmin);
+  const isServerAction = request.method === "POST" && request.headers.has("next-action");
+  const decision = adminProxyDecision(request.nextUrl.pathname, isAdmin, isServerAction);
   if (decision.action === "continue") return response;
 
   const redirect = NextResponse.redirect(new URL(decision.to, request.url));

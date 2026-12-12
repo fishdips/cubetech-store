@@ -14,6 +14,10 @@ async function Welcome() {
         Summary cards arrive in a later batch. For now, manage{" "}
         <Link href="/admin/orders" className="text-grille font-bold underline underline-offset-2">
           orders
+        </Link>{" "}
+        and{" "}
+        <Link href="/admin/products" className="text-grille font-bold underline underline-offset-2">
+          products
         </Link>
         .
       </p>

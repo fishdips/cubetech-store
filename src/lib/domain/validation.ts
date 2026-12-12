@@ -5,6 +5,7 @@
 import { z } from "zod";
 
 import { MAX_PRICE_CENTS, parsePrice } from "./money";
+import { isBundledImage } from "./product-images";
 
 // ---------------------------------------------------------------------------------------------
 // Limits
@@ -22,7 +23,6 @@ export const LIMITS = {
   notes: 500,
   productName: 120,
   productDescription: 2000,
-  imageUrl: 500,
   categoryName: 60,
   maxStock: 100_000,
 } as const;
@@ -159,24 +159,6 @@ export type CheckoutInput = z.infer<typeof checkoutSchema>;
 // Admin: products and categories
 // ---------------------------------------------------------------------------------------------
 
-/**
- * Only bundled images ("/images/...") or files in a Supabase Storage public bucket. Arbitrary
- * URLs are refused so the site never loads images from hosts we don't control.
- */
-export function isAllowedImageUrl(value: string): boolean {
-  if (/^\/images\/[\w./-]+$/.test(value) && !value.includes("..")) return true;
-  try {
-    const url = new URL(value);
-    return (
-      url.protocol === "https:" &&
-      /^[a-z0-9]+\.supabase\.co$/.test(url.hostname) &&
-      url.pathname.startsWith("/storage/v1/object/public/")
-    );
-  } catch {
-    return false;
-  }
-}
-
 /** Checkbox values from HTML forms: "on" / "true" when ticked, missing when not. */
 const checkbox = z
   .union([z.boolean(), z.literal("on"), z.literal("true"), z.literal("false")])
@@ -193,13 +175,8 @@ export const productInputSchema = z.object({
       error: `Keep the description under ${LIMITS.productDescription} characters.`,
     }),
   imageUrl: z
-    .string({ error: "Please add an image." })
-    .trim()
-    .min(1, { error: "Please add an image." })
-    .max(LIMITS.imageUrl, { error: "That image address is too long." })
-    .refine(isAllowedImageUrl, {
-      error: "Use a bundled image (/images/...) or a Supabase Storage public URL.",
-    }),
+    .string({ error: "Please choose an image." })
+    .refine(isBundledImage, { error: "Please choose an image." }),
   categoryId: wholeNumber("Please choose a category.").pipe(
     z.number().positive({ error: "Please choose a category." }),
   ),

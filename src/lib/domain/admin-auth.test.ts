@@ -105,6 +105,10 @@ describe("adminProxyDecision", () => {
     });
   });
 
+  it("leaves server actions to their own requireAdmin() check", () => {
+    expect(adminProxyDecision("/admin/products/7", false, true)).toEqual({ action: "continue" });
+  });
+
   it("does not remember odd paths", () => {
     expect(adminProxyDecision("/admin/a.b", false)).toEqual({
       action: "redirect",
