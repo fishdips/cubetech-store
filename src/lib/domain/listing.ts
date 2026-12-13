@@ -64,11 +64,6 @@ export function parseListingParams(params: RawParams): ListingFilters {
   return listingParamsSchema.parse(params);
 }
 
-/** True when the shopper has narrowed the list in any way (search or category). */
-export function isFiltered(filters: ListingFilters): boolean {
-  return filters.q !== "" || filters.category !== null;
-}
-
 /** Builds a /products link, leaving defaults out so URLs stay short and shareable. */
 export function listingHref(filters: Partial<ListingFilters>): string {
   const params = new URLSearchParams();

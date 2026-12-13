@@ -151,7 +151,6 @@ export const cartSchema = z
 
 export const checkoutSchema = checkoutCustomerSchema.extend({ items: cartSchema });
 
-export type CheckoutCustomer = z.infer<typeof checkoutCustomerSchema>;
 export type CartLine = z.infer<typeof cartLineSchema>;
 export type CheckoutInput = z.infer<typeof checkoutSchema>;
 
@@ -207,7 +206,6 @@ export const categoryInputSchema = z.object({
 });
 
 export type ProductInput = z.infer<typeof productInputSchema>;
-export type CategoryInput = z.infer<typeof categoryInputSchema>;
 
 // ---------------------------------------------------------------------------------------------
 // Errors for forms

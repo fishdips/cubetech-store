@@ -38,7 +38,7 @@ export function ProductCard({
       <Link
         href={`/products/${product.slug}`}
         className="group flex flex-1 flex-col rounded-sm"
-        aria-label={`${product.name}, ${formatPrice(product.priceCents)}, ${stockLabel(product.stock)}`}
+        aria-label={`View details: ${product.name}, ${product.category.name}, ${formatPrice(product.priceCents)}, ${stockLabel(product.stock)}`}
       >
         {/* the framed photo standing on its stretch of shelf board */}
         <ShelfStage>
@@ -58,14 +58,6 @@ export function ProductCard({
                   isDrawing ? "object-contain p-2" : "object-cover"
                 } ${soldOut ? "opacity-45 grayscale" : ""}`}
               />
-              {/* appears on hover / keyboard focus: says what clicking does */}
-              <span
-                aria-hidden="true"
-                className="bg-grille/90 text-paper absolute right-1.5 bottom-1.5 flex translate-y-1 items-center gap-1 rounded-sm px-2 py-1 text-xs font-bold opacity-0 transition-[opacity,translate] duration-300 ease-(--ease-out-expo) group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
-              >
-                View
-                <ArrowRightIcon className="size-3.5" />
-              </span>
             </div>
           </div>
         </ShelfStage>
@@ -79,6 +71,9 @@ export function ProductCard({
           >
             {formatPrice(product.priceCents)}
           </span>
+          {!compact && (
+            <span className="text-muted mt-1 text-xs font-bold">{product.category.name}</span>
+          )}
           <span className="mt-1 line-clamp-2 text-sm leading-snug font-bold group-hover:underline">
             {product.name}
           </span>
@@ -90,6 +85,12 @@ export function ProductCard({
             <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-current" />
             {stockLabel(product.stock)}
           </span>
+          {!compact && (
+            <span className="mt-2 flex items-center gap-1 text-xs font-bold underline underline-offset-2">
+              View details
+              <ArrowRightIcon className="size-3.5" />
+            </span>
+          )}
         </div>
       </Link>
       {quickAdd && (

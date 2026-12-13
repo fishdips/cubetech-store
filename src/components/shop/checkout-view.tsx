@@ -103,7 +103,9 @@ export function CheckoutView() {
                     ) : (
                       <span className="bg-grille/10 inline-block h-4 w-32 rounded-sm" />
                     )}
-                    <span className="text-muted tabular"> × {item.quantity}</span>
+                    <span className="text-muted tabular block">
+                      {item.quantity} × {formatPrice(item.unitPriceCents)}
+                    </span>
                   </span>
                   <span className="tabular shrink-0 font-bold">
                     {formatPrice(lineTotal(item.unitPriceCents, item.quantity))}
@@ -116,6 +118,10 @@ export function CheckoutView() {
             <div className="flex justify-between gap-4">
               <dt className="text-muted">Items</dt>
               <dd className="tabular font-bold">{itemCount(items)}</dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt className="text-muted">Subtotal</dt>
+              <dd className="tabular font-bold">{ready ? formatPrice(cartTotal(items)) : "…"}</dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt className="text-muted">Delivery</dt>
