@@ -3,15 +3,13 @@ import { describe, expect, expectTypeOf, test } from "vitest";
 import type { OrderStatus as DbOrderStatus } from "@/generated/prisma/enums";
 
 import {
-  InvalidTransitionError,
   ORDER_STATUSES,
   type OrderStatus,
-  assertTransition,
   canCancel,
   canTransition,
   isFinal,
-  isOrderStatus,
   nextStatuses,
+  refusedTransitionText,
 } from "./order-status";
 
 const ALLOWED: [OrderStatus, OrderStatus][] = [
@@ -64,27 +62,11 @@ test("only COMPLETED and CANCELLED are final", () => {
   expect(nextStatuses("COMPLETED")).toEqual([]);
 });
 
-describe("assertTransition", () => {
-  test("passes for an allowed move", () => {
-    expect(() => assertTransition("PENDING", "CONFIRMED")).not.toThrow();
-  });
-
-  test("explains a backward move", () => {
-    expect(() => assertTransition("SHIPPED", "PENDING")).toThrow(
-      "An order cannot move from Shipped to Pending.",
-    );
-  });
-
-  test("explains a change to a final order", () => {
-    expect(() => assertTransition("CANCELLED", "CANCELLED")).toThrow(InvalidTransitionError);
-    expect(() => assertTransition("COMPLETED", "SHIPPED")).toThrow(
-      "This order is already Completed. Its status can no longer change.",
-    );
-  });
-});
-
-test("isOrderStatus guards untrusted input", () => {
-  expect(isOrderStatus("SHIPPED")).toBe(true);
-  expect(isOrderStatus("shipped")).toBe(false);
-  expect(isOrderStatus(42)).toBe(false);
+test("a refused move is explained", () => {
+  expect(refusedTransitionText("SHIPPED", "PENDING")).toBe(
+    "An order cannot move from Shipped to Pending.",
+  );
+  expect(refusedTransitionText("COMPLETED", "SHIPPED")).toBe(
+    "This order is already Completed. Its status can no longer change.",
+  );
 });

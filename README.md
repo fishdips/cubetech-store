@@ -10,8 +10,8 @@ Innovations web development intern assessment.
 
 ## Status
 
-The customer website and the admin dashboard are complete. All ten acceptance
-checks pass (see [Test log](#test-log)). Remaining: screenshots and the final write-up.
+Every required feature in the assessment is built, and all ten acceptance checks pass (see
+[Test log](#test-log)). Limits are listed under [Known issues](#known-issues-and-unfinished-work).
 
 ## Where to look
 
@@ -177,12 +177,41 @@ are public, anyone can edit the demo data; `npm run db:reset` restores it.
 
 ## System flow and data model
 
-The data model is in [Storage approach](#storage-approach). _Written system-flow summary: added
-in Batch 4.4._
+The store and the admin are one Next.js app using the same database. Pages read data on the server;
+changes go through server actions, which validate the input again before touching the database.
+
+**An order, from cart to dashboard:**
+
+1. **Cart:** kept in the browser. Opening it fetches current prices and stock, and tells the
+   shopper about anything that changed.
+2. **Checkout:** the server validates the form, checks the rate limit, then compares the cart with
+   the products in the database. If a price, stock level or active flag changed, nothing is saved
+   and the shopper is asked to review.
+3. **Saving:** one database transaction lowers the stock and saves the order with its items. Stock
+   only goes down if enough is left, so simultaneous orders can't oversell. The total comes from
+   stored prices, and each item keeps a copy of its name and price.
+4. **Confirmation:** the cart is emptied only after the order is saved. The page opens through a
+   random link, not through the order number.
+5. **Admin:** the order appears under Orders. Status moves Pending → Confirmed → Preparing →
+   Shipped → Completed. Cancelling is possible from Pending or Confirmed and returns the stock
+   exactly once.
+6. **Dashboard and customers:** calculated from the orders on every visit, not stored separately.
+
+The tables and their relationships are in [Storage approach](#storage-approach).
 
 ## Security notes
 
-_Added in Batch 4.4._
+- **The server decides.** Prices, quantities and stock sent by the browser are never trusted.
+- **Admin access** is checked before each admin page loads and again inside every admin page and
+  every action that changes data. Only accounts with the admin role can enter.
+- **Passwords** are handled by Supabase Auth and never stored in this app's tables.
+- **Abuse limits:** 5 checkout attempts and 5 sign-in attempts per visitor every 15 minutes, 10
+  sign-ins per email, plus a hidden field that catches simple bots. Visitors are stored only as
+  salted hashes.
+- **Database queries** are parameterised, and row level security blocks Supabase's public APIs.
+- **Secrets** are never committed; `.env.example` has placeholders only.
+
+This is a demo, not a hardened production system.
 
 ## Test log
 
@@ -214,7 +243,21 @@ that can't load show a "Try again" page.
 
 ## Known issues and unfinished work
 
-_Added in Batch 4.4._
+**Known issues**
+
+- If the connection drops after an order reached the server but before the answer came back, trying
+  again can create a second order.
+- The rate limit counts first and records second, so requests sent at the same instant can slip
+  slightly past it.
+- Local development and the live site share one database, and the demo admin login is public, so the
+  live data can be changed by anyone.
+- Adding to the cart doesn't reserve stock; stock is checked when the order is placed.
+
+**Not included** (optional or out of scope in the assessment): real payments, email or text
+notifications, image upload, customer accounts, order tracking by order number, and pagination. Admin
+lists show at most 500 orders, 500 customers and 300 products.
+
+No required feature is unfinished.
 
 ## Image credits
 
@@ -224,6 +267,14 @@ WebP with metadata removed. The tote bag and sticker pack images are original dr
 
 ## AI and tools disclosure
 
-This project was built with AI assistance from Claude (Anthropic), used for planning, code
-and documentation. All code was reviewed, tested and is understood by the author. _Full list of
-tools, templates and tutorials: added in Batch 4.4._
+- **Planning:** the author planned the project and asked Claude (Anthropic) for suggestions to improve
+  the plan.
+- **Design:** the author planned the design of the system, and the Impeccable design skill for Claude
+  Code was used to make the interface more appealing.
+- **Code, tests and documentation:** Claude Code wrote most of these and ran the scripted acceptance
+  checks. The author set the requirements and direction, made the project decisions, and merged each
+  batch.
+- **Template:** the project started from `create-next-app`. No store or admin template was used.
+- **Documentation used:** the official Next.js, Prisma and Supabase docs.
+- **Fonts and images:** Bungee and Figtree from Google Fonts; photos are credited under
+  [Image credits](#image-credits).

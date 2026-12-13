@@ -1,6 +1,6 @@
 // The shopping cart's rules, as pure functions over a list of lines. The browser keeps the
 // cart in localStorage; these functions decide what goes in it. Nothing here is trusted by the
-// server: placing an order re-checks products, prices and stock (batch 3.1).
+// server: placing an order re-checks products, prices and stock.
 import { z } from "zod";
 
 import { MAX_PRICE_CENTS } from "./money";

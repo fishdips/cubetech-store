@@ -9,7 +9,7 @@ import {
   canTransition,
   ORDER_STATUSES,
   type OrderStatus,
-  InvalidTransitionError,
+  refusedTransitionText,
 } from "@/lib/domain/order-status";
 
 const statusChangeSchema = z.object({
@@ -39,7 +39,7 @@ export function planStatusChange(
   stockRestoredAt: Date | null,
 ): StatusPlan {
   if (!canTransition(from, to)) {
-    return { ok: false, message: new InvalidTransitionError(from, to).message };
+    return { ok: false, message: refusedTransitionText(from, to) };
   }
   return { ok: true, restoreStock: to === "CANCELLED" && stockRestoredAt === null };
 }

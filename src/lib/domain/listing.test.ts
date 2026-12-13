@@ -1,12 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import {
-  DEFAULT_SORT,
-  isFiltered,
-  listingHref,
-  MAX_SEARCH_LENGTH,
-  parseListingParams,
-} from "./listing";
+import { DEFAULT_SORT, listingHref, MAX_SEARCH_LENGTH, parseListingParams } from "./listing";
 
 describe("parseListingParams", () => {
   test("no params gives the defaults", () => {
@@ -55,17 +49,6 @@ describe("parseListingParams", () => {
       expect(parseListingParams({ category }).category).toBeNull();
     },
   );
-});
-
-describe("isFiltered", () => {
-  test("sort alone does not count as filtering", () => {
-    expect(isFiltered({ q: "", category: null, sort: "price-desc" })).toBe(false);
-  });
-
-  test("search or category does", () => {
-    expect(isFiltered({ q: "mug", category: null, sort: DEFAULT_SORT })).toBe(true);
-    expect(isFiltered({ q: "", category: "beans", sort: DEFAULT_SORT })).toBe(true);
-  });
 });
 
 describe("listingHref", () => {

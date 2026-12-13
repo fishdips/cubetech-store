@@ -95,6 +95,10 @@ export function CartView() {
               <dd className="tabular font-bold">{units}</dd>
             </div>
             <div className="flex justify-between gap-4">
+              <dt className="text-muted">Subtotal</dt>
+              <dd className="tabular font-bold">{ready ? formatPrice(cartTotal(items)) : "…"}</dd>
+            </div>
+            <div className="flex justify-between gap-4">
               <dt className="text-muted">Delivery</dt>
               <dd className="font-bold">Arranged after you order</dd>
             </div>

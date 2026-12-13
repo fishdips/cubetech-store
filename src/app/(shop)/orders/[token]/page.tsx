@@ -80,6 +80,10 @@ async function OrderReceipt({ params }: { params: Props["params"] }) {
         </ul>
         <dl className="border-grille/15 mt-1 space-y-2 border-t pt-3 text-sm">
           <div className="flex justify-between gap-4">
+            <dt className="text-muted">Status</dt>
+            <dd className="font-bold">{STATUS_LABELS[order.status]}</dd>
+          </div>
+          <div className="flex justify-between gap-4">
             <dt className="text-muted">Payment</dt>
             <dd className="font-bold">{PAYMENT_METHOD_LABELS[order.paymentMethod]}</dd>
           </div>
